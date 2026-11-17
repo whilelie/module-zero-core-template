@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html data-page-node-id="2Sxk97pGjeLmrR6Dgfj09V" lang="zh-CN">
+<head data-page-node-id="dpBE0AHgiIoNmEJQyUPWVX">
+<script data-page-node-id="3Z0s1YODY1pXHtXyy0sZcV" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="mPG4RqsDO6NjYnLoog59JM" charset="UTF-8">
+<meta data-page-node-id="wpKLvqpK0qVnCcVOeC3L81" content="width=device-width, initial-scale=1" name="viewport">
+<title data-page-node-id="N1G2wzQJPJem4tbyD5cf6l" data-pnid-children="o6Y9eLiqLtO8wYeTiGo4AM">原物料实物管理平台 · 网页原型 V0.1</title>
+<style data-page-node-id="Qt2rYr4rvGBVv8sIR46gbM" data-pnid-children="JRIyk44S9bB0puvm8eIvik">
+:root{
+  --bg:#f6f5f4; --bg2:#efedeb; --panel:#ffffff; --panel2:#f1efec;
+  --line:rgba(20,24,32,.09); --line2:rgba(20,24,32,.16);
+  --text:#1d2126; --sub:#6a7078; --faint:#9aa1a9;
+  --accent:#0075de; --accent-dim:#e9f3fc;
+  --gold:#a86a12; --gold-dim:#fbf1df;
+  --red:#c23b3b; --red-dim:#fdecea;
+  --blue:#2f6fb0; --blue-dim:#e8eff8;
+  --teal:#22808a; --teal-dim:#e4f2f3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:14px;line-height:1.6}
+img{max-width:100%;height:auto}
+/* ── 顶部平台栏 ── */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--line);padding:0 22px;height:54px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;letter-spacing:.5px}
+.brand .logo{width:26px;height:26px;border-radius:7px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px}
+.topbar .ver{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:1px 7px}
+.topbar .meta{margin-left:auto;font-size:11px;color:var(--faint);text-align:right}
+.topbar .meta b{color:var(--gold);font-weight:600}
+/* ── 整体框架 ── */
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:calc(100vh - 54px)}
+/* ── 侧边导航 ── */
+.sidenav{background:var(--bg2);border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:54px;height:calc(100vh - 54px);overflow-y:auto}
+.nav-group{margin-bottom:18px}
+.nav-group .gt{font-size:11px;color:var(--faint);letter-spacing:1px;padding:0 10px 6px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--sub);font-size:13px;margin-bottom:2px;border:1px solid transparent}
+.nav-item .ic{width:18px;text-align:center;font-size:13px}
+.nav-item:hover{background:var(--panel);color:var(--text)}
+.nav-item.on{background:var(--accent-dim);color:var(--accent);border-color:rgba(0,117,222,.35);font-weight:600}
+.nav-foot{margin-top:20px;padding:10px 10px 0;border-top:1px solid var(--line);font-size:11px;color:var(--faint);line-height:1.8}
+/* ── 主内容区 ── */
+.main{padding:20px 22px 40px;min-width:0}
+.view{display:none}
+.view.on{display:block}
+.v-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.v-title{font-size:19px;font-weight:600}
+.v-title .sub{font-size:12px;color:var(--sub);font-weight:400;margin-left:10px}
+.v-badge{font-size:11px;color:var(--faint)}
+.v-badge b{color:var(--gold);font-weight:600}
+/* ── KPI 卡片 ── */
+.cards{display:grid;gap:12px;margin-bottom:14px}
+.cards.c5{grid-template-columns:repeat(5,1fr)}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c6{grid-template-columns:repeat(6,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .num{font-size:24px;font-weight:600;line-height:1.25}
+.card .lab{font-size:12px;color:var(--sub);margin-top:1px}
+.card .hint{font-size:10px;color:var(--faint);margin-top:1px}
+.c-red .num{color:var(--red)} .c-gold .num{color:var(--gold)} .c-blue .num{color:var(--blue)}
+.c-green .num{color:var(--accent)} .c-gray .num{color:var(--sub)} .c-teal .num{color:var(--teal)}
+/* ── 工具条 ── */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 28px 7px 10px;font-size:13px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23737880' stroke-width='1.3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px;cursor:pointer}
+.toolbar input{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 10px;font-size:13px;width:190px}
+.toolbar select:focus,.toolbar input:focus{outline:1px solid var(--accent)}
+.toolbar select:hover{border-color:var(--line2);background-color:rgba(20,24,32,.06)}
+.btn{background:var(--panel2);border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+.btn.gold{background:var(--gold-dim);border-color:var(--gold);color:var(--gold)}
+.btn.red{background:var(--red-dim);border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toolbar .tip{margin-left:auto;font-size:11px;color:var(--faint)}
+/* ── 表格面板 ── */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.p-head{padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.p-head .t{font-size:14px;font-weight:600}
+.p-head .c{font-size:12px;color:var(--sub)}
+.blk-badge{display:inline-block;border-radius:5px;padding:1px 8px;font-size:11px;margin-right:8px;vertical-align:1px}
+.blk-badge.zc{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(47,111,176,.35)}
+.blk-badge.xb{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(168,106,18,.35)}
+.scroll-x{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{text-align:left;font-weight:500;color:var(--sub);font-size:12px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:rgba(20,24,32,.02)}
+tbody td{padding:9px 12px;border-bottom:1px solid rgba(20,24,32,.05);vertical-align:top}
+tbody tr{cursor:default}
+tbody tr.clickable{cursor:pointer}
+tbody tr.clickable:hover{background:var(--panel2)}
+tbody tr.act{background:var(--accent-dim)}
+.mono{font-size:12px}
+.num-r{text-align:right}
+.dim{font-size:12px}
+.sub-line{display:block;font-size:11px;color:var(--faint)}
+.tag{display:inline-block;border-radius:5px;padding:1px 8px;font-size:11px;white-space:nowrap}
+.tg-ok{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,117,222,.35)}
+.tg-wait{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(168,106,18,.35)}
+.tg-hold{background:rgba(20,24,32,.05);color:var(--sub);border:1px solid var(--line)}
+.tg-danger{background:var(--red-dim);color:var(--red);border:1px solid rgba(194,59,59,.35)}
+.tg-blue{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(47,111,176,.35)}
+.tg-gray{background:rgba(20,24,32,.05);color:var(--sub);border:1px solid var(--line)}
+.archived-row td{opacity:.45}
+.tg-pk{background:var(--red-dim);color:var(--red)}
+.tg-py{background:var(--teal-dim);color:var(--teal)}
+.tg-st1{background:var(--red-dim);color:var(--red);border:1px solid rgba(194,59,59,.35)}
+.tg-st2{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(168,106,18,.35)}
+.tg-st3{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(47,111,176,.35)}
+.tg-st4{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,117,222,.35)}
+.p-foot{padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.p-foot .info{font-size:12px;color:var(--faint)}
+.pager{display:flex;gap:6px;align-items:center}
+.pager .pg-btn{min-width:30px;height:28px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:12px;cursor:pointer}
+.pager .pg-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pager .pg-btn.on{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);font-weight:600}
+.pager .pg-btn:disabled{opacity:.4;cursor:not-allowed}
+.pager .pg-info{font-size:12px;color:var(--sub);margin:0 4px}
+/* ── 详情面板（差异处置）── */
+.layout-2col{display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,3fr);gap:14px;align-items:start}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:12px;position:sticky;top:70px}
+.dp-head{padding:13px 16px;border-bottom:1px solid var(--line)}
+.dp-head .no{font-size:15px;font-weight:600;color:var(--gold)}
+.dp-head .mt{color:var(--sub);font-size:13px;margin-top:2px}
+.dp-body{padding:13px 16px;display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;font-size:13px}
+.dp-body .full{grid-column:1/-1}
+.fld .k{font-size:11px;color:var(--faint)}
+.fld .v{margin-top:1px}
+.dp-flow{padding:0 16px 11px;border-bottom:1px solid var(--line);font-size:11px;color:var(--faint)}
+.flow-steps{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fs{padding:2px 10px;border-radius:20px;border:1px solid var(--line);color:var(--faint)}
+.fs.on{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.fs.done{border-color:rgba(0,117,222,.4);color:var(--accent);opacity:.7}
+.dp-actions{padding:13px 16px;display:flex;flex-direction:column;gap:8px}
+.dp-actions .btn{width:100%}
+.dp-actions .archived{font-size:12px;color:var(--faint);text-align:center;padding:6px 0}
+.dp-form{padding:0 16px 13px;display:none}
+.dp-form.show{display:block}
+.dp-form label{display:block;font-size:11px;color:var(--faint);margin:9px 0 4px}
+.dp-form select,.dp-form input,.dp-form textarea{width:100%;background:#fafaf9;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 10px;font-size:13px}
+.dp-form select{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23737880' stroke-width='1.3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px;cursor:pointer}
+.dp-form textarea{resize:vertical;min-height:60px}
+.dp-form .btn{margin-top:11px;width:100%}
+.dp-empty{padding:60px 20px;text-align:center;color:var(--faint);font-size:13px}
+/* ── 弹窗 ── */
+.mask{display:none;position:fixed;inset:0;background:rgba(20,24,32,.45);z-index:40;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow:auto}
+.mask.show{display:flex}
+.modal{background:#ffffff;border:1px solid var(--line2);border-radius:14px;width:560px;max-width:100%;padding:20px 22px}
+.modal h3{font-size:16px;font-weight:600;margin-bottom:3px}
+.modal .sub{color:var(--sub);font-size:12px;margin-bottom:5px}
+.modal .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.modal label{display:block;font-size:11px;color:var(--faint);margin:9px 0 4px}
+.modal select,.modal input{width:100%;background:#fafaf9;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 10px;font-size:13px}
+.modal select{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23737880' stroke-width='1.3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px;cursor:pointer}
+.modal .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.modal .calc{margin-top:9px;background:var(--accent-dim);border:1px solid rgba(0,117,222,.3);border-radius:8px;padding:7px 12px;font-size:12px;color:var(--accent);display:none}
+.modal .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+/* ── 状态与提示 ── */
+.state{padding:44px;text-align:center;color:var(--faint);font-size:13px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#2e3742;border:1px solid var(--accent);color:var(--accent);padding:10px 22px;border-radius:10px;font-size:13px;z-index:60;display:none;max-width:80vw}
+.toast.err{border-color:var(--red);color:var(--red)}
+/* ── 库存视图首屏统计 ── */
+.inv-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+footer.pfoot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:1080px){
+  .cards.c5{grid-template-columns:repeat(3,1fr)}
+  .cards.c4,.inv-hero{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:920px){
+  .shell{grid-template-columns:1fr}
+  .sidenav{position:static;height:auto;display:flex;gap:14px;overflow-x:auto;padding:10px 14px}
+  .nav-group{margin-bottom:0;display:flex;gap:6px;align-items:center}
+  .nav-group .gt{padding:0 6px 0 0;white-space:nowrap}
+  .nav-foot{display:none}
+  .layout-2col{grid-template-columns:1fr}
+  .detail{position:static}
+}
+@media (max-width:640px){
+  .cards.c5,.cards.c4,.inv-hero{grid-template-columns:1fr}
+  .toolbar input{width:130px}
+  .dp-body{grid-template-columns:1fr}
+  .modal .grid,.modal .row3{grid-template-columns:1fr}
+  table{min-width:720px}
+}
+</style>
+</head>
+<body data-page-node-id="ruZTGX4DsxGaCQPAeXy9jr">
+<div data-page-node-id="9hqCHqj1zyE14GlhIZ7bek" class="topbar">
+  <div data-page-node-id="aZu40tqhemyNOecbl5fbdH" class="brand"><span data-page-node-id="HCmJRCmyC1AUiK9D6YZ6Li" class="logo"><!--pnid:oKvBBKPkD4wTpEAE4Z57Fg-->◈</span><!--pnid:xJcDMljETAK7p9oBm7kMvu-->原物料实物管理平台</div>
+  <span data-page-node-id="7OXLFEnU9eiFK1mYoYhUAE" class="ver"><!--pnid:ISnUmYTGfZOGdqZOVvcMEZ-->网页原型 V0.1</span>
+  <div data-page-node-id="YC82CF6XiReOByvLVQgc90" class="meta"><!--pnid:Xnkg0gYCrrHpe2f9RGcgAC-->机制基线 <b data-page-node-id="mvjYBqdpDSKnFFuhRrvfvX"><!--pnid:J53ps5KpHC7B0MOJkUxvMF-->v0.22</b><!--pnid:wCdll5SzeAKQRibK3PuR6N--> · 模式一 / 模式二<br data-page-node-id="fzyC6w6zWc4724JkUrOpA4"><!--pnid:ikH5gfQsW8bYV9D6he8TeP-->静态轴：SAP IM 账务轨 × AWMS 实物轨</div>
+</div>
+
+<div data-page-node-id="6N7jwuB2pFTiUJMyQ6ifdk" class="shell">
+  <div data-page-node-id="YJVBiBPHG4PBWKR1yleTAS" class="sidenav">
+    <div data-page-node-id="Uf7wrnsNcE8qeuZMNbuv18" class="nav-group">
+      <div data-page-node-id="YhLOiiBiSBpbzthnp9spmY" class="gt"><!--pnid:gyqCczUx9TeewunpdS5Ar2-->仓储用户操作界面</div>
+      <div data-page-node-id="86rgnSp3Qasm61slJBWZLy" class="nav-item on" data-view="inv"><span data-page-node-id="RvKpTkIjxe1TNqUI1Kk39N" class="ic"><!--pnid:s3cmLXyqBlkfxT8Utqob4l-->▦</span><!--pnid:DFAYPntj1POMi4GOxRWDzU-->AWMS 实物库存查询工作站</div>
+    </div>
+    <div data-page-node-id="Bf2rrapPrKztsF1FahWYoV" class="nav-group">
+      <div data-page-node-id="LJgSse8blz8C3BMZOB3rFF" class="gt"><!--pnid:oPir4weeEDdFk7lVMq3bFn-->实物管理对账驾驶舱</div>
+      <div data-page-node-id="S3G5wEDyMz7uafgIJjPQ4y" class="nav-item" data-view="recon"><span data-page-node-id="j7d89YdxDaDLhuj2zMI1oh" class="ic"><!--pnid:b5N8MuLsLjPD7658Xq4or0-->⇄</span><!--pnid:7KNzmXDunP1gbzdh7dH2AV-->模式一 · AWMS 对账明细工作站</div>
+      <div data-page-node-id="C3d2Uu4aaioLFz5kZnxTkv" class="nav-item" data-view="disp"><span data-page-node-id="BazjzA5bow3uvNu6vTj69p" class="ic"><!--pnid:lO2MOzdEDplb1eOS1lzhoZ-->◉</span><!--pnid:O16LYfwZIv04vqiXZRUBpj-->模式一 · 差异处置工作站</div>
+      <div data-page-node-id="cHufjxnt6uawE8KrZgREwK" class="nav-item" data-view="exempt"><span data-page-node-id="I6HuO7xMZFYP8jx6jw3kYL" class="ic"><!--pnid:kEFgwNHIsnINaQgg1y75Al-->⏱</span><!--pnid:en3JGUvABkOSgQSgTWFkfG-->模式二 · 过账在途豁免监控工作站</div>
+    </div>
+    <div data-page-node-id="2ElcFB8hTgu6djYrcgbmVv" class="nav-foot"><!--pnid:lOsDQSBhR0z8RwZbG2cbWS-->
+      数据演示环境<br data-page-node-id="JriznFRefUgq7KyJMJNTy5"><!--pnid:cgYAaRY90Uao26IzrH3teh-->
+      接口 I10 / I4M / I4S 均为模拟<br data-page-node-id="qYUBCQOpJEhG6qoRMPnl29"><!--pnid:7n4zb2aIc5Cw8sDmBM7hu6-->
+      AWMS 为实物源头<br data-page-node-id="aETMDCCpcZvlFOP80JSK7y"><!--pnid:QeS6eqQr7lsdZ3By5e9Uvm-->
+      SAP IM 为账务源头
+    </div>
+  </div>
+
+  <div data-page-node-id="TymlCEIdJ1NakVbT3lN5rh" class="main">
+    <!--pnid:zSUAxIqeIAk45wRHKjlmq8--><!-- ════ 视图一：AWMS 实物库存查询工作站 ════ -->
+    <div data-page-node-id="JoNAHHJJZJu8Ox8ZGJnTyD" class="view on" id="view-inv">
+      <div data-page-node-id="Z7WBGeMaOjYOgTIcqPBdfq" class="v-head">
+        <div data-page-node-id="TkDiIVnfBsIOaWvESIbgp4" class="v-title"><!--pnid:CewfNOpsYIhOnmYkIxsUW9-->AWMS 实物库存查询<span data-page-node-id="JjRPxg2WczD9WVXdnc6QF1" class="sub"><!--pnid:iswdjwbB2UGjT8HsHgpxJF-->按工厂 / 物料 / 库存地点 / 仓储类型 / 对账结果多维检索实物库存</span></div>
+        <div data-page-node-id="qTjJxs3PMiJVr5J8nexCYV" class="v-badge"><!--pnid:tcJqDfEBMC9tQbo5uSPEKw-->更新时间 <span data-page-node-id="Tje8TkyXd1W0x3N0vkXI0P" id="inv-sync"><!--pnid:54PgckoaOlfIEpMzf5EQ7v-->–</span></div>
+      </div>
+
+      <div data-page-node-id="h39LLMyD2Tq4YdhYSDIJug" class="inv-hero">
+        <div data-page-node-id="g5MkVkmN6VXcjjQxnDdtuc" class="card c-blue"><div data-page-node-id="9EFFw3Ne4pHQr5s3Yx5eQG" class="num" data-sp-bindable="database" data-sp-database-id="2mg7IGktEjmY6DfB5vGKDX" id="inv-kpi-skus"><!--pnid:QzBAr6w43gVFqAjmGERbJo-->–</div><div data-page-node-id="cz43fEeCD55iTo73K9vgXB" class="lab"><!--pnid:X0bokXsp82rBoWl54ubdcj-->物料条目数</div><div data-page-node-id="unTB8WDaC6F58WBxacv1Tu" class="hint"><!--pnid:2NgFXzFUJ2LICKEBc40Q4B-->按物料去重</div></div>
+        <div data-page-node-id="9UI0dmY5CSCnQFP4S5a7om" class="card c-green"><div data-page-node-id="EVuWRH4oNJ2gFnmeu7OgLc" class="num" data-sp-bindable="database" data-sp-database-id="2mg7IGktEjmY6DfB5vGKDX" id="inv-kpi-total"><!--pnid:10cG4sRIumOajSWze6Ozhz-->–</div><div data-page-node-id="t7iGKMLPfhEagY6K27DxDj" class="lab"><!--pnid:JVHWo5YzDXtKxMju0JQhxA-->库存记录总数</div><div data-page-node-id="apQwAWvd7DnGWn2VF42q99" class="hint"><!--pnid:bAEwEhZSZRSXsOOWciYfNt-->含全部库存状态</div></div>
+        <div data-page-node-id="Sz4JFm4oNC4HuCKPnJLGYN" class="card c-gold"><div data-page-node-id="zWT1H8RlsKcry5YPfRKMBd" class="num" data-sp-bindable="database" data-sp-database-id="2mg7IGktEjmY6DfB5vGKDX" id="inv-kpi-hold"><!--pnid:rCtPetBiWhDnQI6iv9lAs0-->–</div><div data-page-node-id="mUt6OAMwaUy50M0KJGjKdb" class="lab"><!--pnid:cgoNy6TbqvBnEj95d9RFyO-->冻结/待检条目</div><div data-page-node-id="tOlm5ZOCsf6c0vJEWw1QI4" class="hint"><!--pnid:On8z3spRJk8M7No5FguY4Y-->需关注的状态</div></div>
+        <div data-page-node-id="T0lY98MdVrMNmSWX3PHMd0" class="card c-teal"><div data-page-node-id="Ur477qitBBunPq4bdoCn4w" class="num" data-sp-bindable="database" data-sp-database-id="2mg7IGktEjmY6DfB5vGKDX" id="inv-kpi-wh"><!--pnid:unYryLm77ri9Vy7Df6nN5H-->–</div><div data-page-node-id="mitrfjPPGZNSj76TCWrXQv" class="lab"><!--pnid:DCIUu2t4t0fXDobhGUPNJW-->在库仓库数</div><div data-page-node-id="XO9ipkrdKR4FIWblT0IhrQ" class="hint"><!--pnid:aavyRszr7z5WnhhoXMr2q4-->AWMS 1字头仓库</div></div>
+      </div>
+
+      <div data-page-node-id="N4ZLVc9c3GkYlVzOeZpW0V" class="toolbar">
+        <select data-page-node-id="UuaTDDQTi0Pe1ShhluSAxj" data-no-cache="1" id="inv-f-plant"><option data-page-node-id="317DQag0IiE8t96jenrRh9" value><!--pnid:Bcli81tfJw0vDtbzFSwCn2-->全部工厂</option></select>
+        <select data-page-node-id="t48R833fqDSWgqW2GKBxmc" data-no-cache="1" id="inv-f-mat"><option data-page-node-id="BDf7pGcrjyTl1W6WWO4RVV" value><!--pnid:1kmM3Q8U2KKtbraGntE2pm-->全部物料</option></select>
+        <select data-page-node-id="QhFXOw5dTVXv8kmi4V02C9" data-no-cache="1" id="inv-f-sl"><option data-page-node-id="0OfTcw977tbGa5eDggKojc" value><!--pnid:9smROwATvGpEelSSM8Z8oY-->全部库存地点</option></select>
+        <select data-page-node-id="R3ZinvPmSel01" data-no-cache="1" id="inv-f-pm"><option data-page-node-id="R3ZinvPmOpt01" value><!--pnid:tDhxVqJYAzFdKwBhR9qwNe--><!--pnid:R3ZinvPmPnid01--><!--pnid:EHL7wn8J4oUKkje274TIDP-->全部纸机</option></select>
+        <select data-page-node-id="vQBw8wszMCrmzSBcFsogBf" data-no-cache="1" id="inv-f-wh"><option data-page-node-id="MHEIip1QU1dD4YP6aEZyEd" value><!--pnid:c0BPdZUnV2FBzjQNqoaYW0-->全部仓储类型</option></select>
+        <select data-page-node-id="J8F7gNNuwwgSkshsNaEY5q" data-no-cache="1" id="inv-f-whno"><option data-page-node-id="J9I0oRzMYhrtyRR2xnHKjD" value><!--pnid:zyTOZs8ZSkx4QOXp31QuxC-->全部仓库号</option></select>
+        <select data-page-node-id="57eeUxthZwl0z84lgkiaV6" data-no-cache="1" id="inv-f-rc"><option data-page-node-id="QdLx79XCTzeQQ3xJJQsPAz" value><!--pnid:NpKVNZYSBF4BsUk0RMhVgz-->全部对账结果</option></select>
+        <input data-page-node-id="UecxebCHwsJ536NU0xJrK7" data-no-cache="1" id="inv-kw" placeholder="搜物料 / 名称 / 仓位">
+        <button data-page-node-id="T7rrrOr9MawpFGZsOjVZJ1" class="btn primary" id="inv-export"><!--pnid:sMRdC7TxANUVYVCSeDn7Pe-->⇩ 导出 CSV</button>
+        <span data-page-node-id="a9gYLkAjsKLyXFcyRmtg9L" class="tip"><!--pnid:liZfimNv0AbUKFD1Fsbasl-->桌面端操作适配 · 支持分页</span>
+      </div>
+
+      <div data-page-node-id="9s7KS9WyDBmmjvt7yppyw8" class="panel">
+        <div data-page-node-id="fsp5lR92kNX9piLpRmGNPE" class="p-head">
+          <span data-page-node-id="1omNeU5g405asPFOtCC5jA" class="t"><!--pnid:Cfl5xwJChWN3LsbGMsRnZS-->AWMS 实物库存</span>
+          <span data-page-node-id="sTIflQ4lg1rzD06v41DdI7" class="c" id="inv-count"><!--pnid:qb2zJqNUT2i0uXZ1NcJhBa-->–</span>
+        </div>
+        <div data-page-node-id="GvogaQRirI8Waf12EO8u0Y" class="scroll-x">
+          <div data-page-node-id="NrmobhQZsdxxHy1OTT94hT" class="state" id="inv-state"><!--pnid:URZ6tZ3OLMSH68qoXWbrVu-->数据加载中…</div>
+          <table data-page-node-id="xraSJKLNc6GVgwAwJSjT8L" id="inv-table" style="display:none">
+            <thead data-page-node-id="B4u0Zy6UJUIc82Mp961KZT"><tr data-page-node-id="HB1uSDESyzsl85JpqTetQm">
+              <th data-page-node-id="fEkIV2t3Nyz6hAEUz05uXc"><!--pnid:DUNdeM9UdDaETEUcdG4YfV-->物料</th><th data-page-node-id="j0LndMpyFfOBIYyih4xezY"><!--pnid:GpDL7r8QDfnz4gliJ0svAz-->物料名称</th><th data-page-node-id="b0hv2qF0Segb6VxTKDJDC0"><!--pnid:GDyQFN0FLcqcVhAasKy6Zb-->规格型号</th><th data-page-node-id="qKJouZzSVZKt8uTmrLuBAq"><!--pnid:3WmlQwyRpMA2qFTaYEbRdM-->物料分类</th>
+              <th data-page-node-id="hNMKFD4NEsLJDxePRGi0gc"><!--pnid:vP8czPiDuGES9HghBp3eIw-->公司</th><th data-page-node-id="UqdcdlFHjZBCTsGI6wF9Fq"><!--pnid:M0nxPduxw6Iq6fvyzcjJH2-->工厂</th><th data-page-node-id="LfuaU5Zc3EkIa8RStpVqbd"><!--pnid:ChUGCQP7DtA27kt61gVyKq-->库存地点</th><th data-page-node-id="R3ZinvPmTh01" title="纸机维度（宁波 PM1/PM2，组织配置映射）"><!--pnid:Cpqf7rRTPqf9GFQtoVGlGP--><!--pnid:R3ZinvPmThPnid01--><!--pnid:rPUEf2E3EwH2gJwUgO9H80-->纸机</th><th data-page-node-id="fr3GI1Pf7ZanJMHb0oP704"><!--pnid:a4Qm2c30eh8mqagbMBBGn6-->仓储类型</th><th data-page-node-id="9KyM7zjqCk7PUSIjiBGNOm"><!--pnid:FsaPKfKdBBJBTLY8ch4bzy-->仓位</th><th data-page-node-id="0rawELWTzc3FGgnHRSjf0y"><!--pnid:da4CIkobt4SzK9Ecr8OEbE-->批次</th>
+              <th data-page-node-id="5RXVQYLE7bh4K0lNCHmVpM" style="text-align:right"><!--pnid:oFJc5buYuUOQW2mAJXmzUr-->AWMS实物</th><th data-page-node-id="UV7lpk5gwjIQfXiSenFf4O"><!--pnid:p2wQ1nmVqjVfLOhBAfSJBg-->单位</th><th data-page-node-id="Q9SUcMnFSvzFstPVRP5fn0"><!--pnid:68A0yFCNafFFqx5R89S2sX-->库存状态</th><th data-page-node-id="RgmgPbpzPK3ToJZR6x3RqG" title="取自每日定点对账结果快照，按工厂+库存地点+物料+批次关联"><!--pnid:anr6JN2uImgZOBn6Jxb6gQ-->对账结果</th>
+            </tr></thead>
+            <tbody data-page-node-id="5xOgbHZECNc1MgM2OBKF6g" id="inv-body"></tbody>
+          </table>
+        </div>
+        <div data-page-node-id="puvd8RRmo8p3jJwDwQRndt" class="p-foot">
+          <span data-page-node-id="9lM4deyMb4uVrdimyit8b3" class="info" id="inv-page-info"></span>
+          <div data-page-node-id="jqLQUCValcy4Jvd3tRCyMQ" class="pager" id="inv-pager"></div>
+        </div>
+      </div>
+    </div>
+
+    <!--pnid:lVXMps8Shb3woUUxGAuJRR--><!-- ════ 视图二：AWMS 对账明细工作站 ════ -->
+    <div data-page-node-id="Gdfd3xzcn6RUI3xqRWHnnQ" class="view" id="view-recon">
+      <div data-page-node-id="t90d21zQpA0mnsb50xFYxu" class="v-head">
+        <div data-page-node-id="9mtgdivhVmIxoVH6cqjmOV" class="v-title"><!--pnid:XO9zri1JZLcsZZyW9bOWlq-->AWMS 对账明细<span data-page-node-id="I8xP9a3HdBdziEjErAUO79" class="sub"><!--pnid:rsKI0HZXyrIFYyTnclFQR6-->每日定点对账差异单（仅异常行）· 处置走 OA 审批流 · 已闭环+次日回归一致自动归档 · 判定口径：资材库1字头②vs③ · 线边库3字头②vs③+④</span></div>
+        <div data-page-node-id="SqqDsGAjD7scEF7WhcwxPc" class="v-badge"><!--pnid:UY3of0H3S8o6jC8RvWIV6q-->更新时间 <span data-page-node-id="N8nz7JfbNiDtNnApMBKCqX" id="recon-sync"><!--pnid:ILlWYXiTAzio958u58TDnp-->–</span></div>
+      </div>
+
+      <div data-page-node-id="VkZLXOUHeTmU7L5KQtcZkI" class="cards c6">
+        <div data-page-node-id="Fb4DTiePjZzxUnhVJyNp4f" class="card c-blue"><div data-page-node-id="fWHSjWw5SD1Pt0kZQhshQD" class="num" data-sp-bindable="database" data-sp-database-id="hp4z5gwhfhqjfVerBeFfZk" id="rc-kpi-total"><!--pnid:DQ4tv3bylYt0QHyy8XsTZg-->–</div><div data-page-node-id="0R6frmhTHjZsgmqNMMJ2R2" class="lab"><!--pnid:RuCOW80xPHZVQVcZjeOUme-->对账单据总数</div><div data-page-node-id="Boq8TafHpxxfca8QZGkhXF" class="hint"><!--pnid:LRhyYjO8vkZopUaLavYv0S-->含全部处理进度</div></div>
+        <div data-page-node-id="dnOPHQHhnCbmJmAnRZJFKG" class="card c-red"><div data-page-node-id="TIu63iVWPFPRHQ7EMTJ3n2" class="num" data-sp-bindable="database" data-sp-database-id="hp4z5gwhfhqjfVerBeFfZk" id="rc-kpi-wait"><!--pnid:cjrHN5qenvuZlJN6aNf0bv-->–</div><div data-page-node-id="NGbtms0OGBnuHUC92OGiTE" class="lab"><!--pnid:drdv21jZGwUe95Tl2NT34Y-->待处置</div><div data-page-node-id="v6nS20HKhveYIPmZIzYJ3v" class="hint"><!--pnid:YwaZSyRUnECuKzNh3bibDm-->需领单处置</div></div>
+        <div data-page-node-id="nmRQSzqZy2G7O8tQoFMg7y" class="card c-gold"><div data-page-node-id="ujV5Gl1veLjBILAeiHsQuh" class="num" data-sp-bindable="database" data-sp-database-id="hp4z5gwhfhqjfVerBeFfZk" id="rc-kpi-doing"><!--pnid:PYMIcYXa4of3P9dn78txIw-->–</div><div data-page-node-id="Vs2tKXG2DZI9jcAG1lS2uN" class="lab"><!--pnid:Jj5XVnUjG9cMo4yD5mMdl3-->处置中</div><div data-page-node-id="ycBDIq3F6zeK15xQvt0q96" class="hint"><!--pnid:2j29G1ln9piCgoY5G2XJ38-->已领单未闭环</div></div>
+        <div data-page-node-id="oFjozjfiYLilYFsP7PdLtA" class="card c-blue"><div data-page-node-id="4d2y0y9DcHlpRhWmJyZoW2" class="num" data-sp-bindable="database" data-sp-database-id="hp4z5gwhfhqjfVerBeFfZk" id="rc-kpi-review"><!--pnid:0dfP2VqtRNQLIOXjVpdWJ7-->–</div><div data-page-node-id="HkAsoBCboGhaUDP9Xfbkjj" class="lab"><!--pnid:TtVtUaTcIzrZNOU7ivHucV-->待复核</div><div data-page-node-id="oGoMvAH915LF3dnatzbss7" class="hint"><!--pnid:OPmIO5T4HqWwet6PxcMUr9-->OA 审批中（签核+会签）</div></div>
+        <div data-page-node-id="BRkEtVRSzXqJ76OIXtrZI0" class="card c-green"><div data-page-node-id="jYAFVIojeN8zC2EJ52STiu" class="num" data-sp-bindable="database" data-sp-database-id="hp4z5gwhfhqjfVerBeFfZk" id="rc-kpi-closed"><!--pnid:At7bGYlIJThCR4EMHBfXBe-->–</div><div data-page-node-id="dkQZN74HgBCbMY9gwT2xsh" class="lab"><!--pnid:dR41EG6ZkW4Ifg0QdfSkQD-->已闭环</div><div data-page-node-id="wzU4vbykEKxGNDxa4aIKBA" class="hint"><!--pnid:MjtOnxzWqruGeWqB9O8tx7-->复核通过归档</div></div>
+        <div data-page-node-id="NofGv8JcsYXLoHhHDfDsOb" class="card c-teal"><div data-page-node-id="RGTrPT0EE07geafrZgDYzq" class="num" data-sp-bindable="database" data-sp-database-id="hp4z5gwhfhqjfVerBeFfZk" id="rc-kpi-qty"><!--pnid:eRdMLqfeNPi92Hwy0holmR-->–</div><div data-page-node-id="mEC4Fq9PXJuGjrbwgeNnVC" class="lab"><!--pnid:Z1CKkCEOMUDfNkhmG2mMIn-->差异总量</div><div data-page-node-id="3ampY7vsdWAsZ9BEzzaABy" class="hint"><!--pnid:8JoU91CzFHFVxOQQ5bxtOk-->全部差异绝对值合计</div></div>
+      </div>
+
+      <div data-page-node-id="3rn5pvXvLDKa8ZLfKo8g8G" class="toolbar">
+        <input data-page-node-id="XRDch35nT5awIeaik9vOtz" data-no-cache="1" id="rc-kw" placeholder="换差异单号 / 物料">
+        <select data-page-node-id="lFJM7Hd5Lqpk3UyKNjq89W" data-no-cache="1" id="rc-f-status"><option data-page-node-id="JkJZgnBtFyFp2b59X7wGXb" value><!--pnid:BQFJOJefXqFQPUBmF9i08I-->全部处理进度</option></select>
+        <select data-page-node-id="cKpapI29BkzdpPeQZgRDMS" data-no-cache="1" id="rc-f-plant"><option data-page-node-id="C8PU6cuJOKqPNaO0InM58c" value><!--pnid:cuU0kUUaRe9EpGbMoGqNxp-->全部工厂</option></select>
+        <select data-page-node-id="gCFBpK6fDsMCeCDy7kE4so" data-no-cache="1" id="rc-f-sl"><option data-page-node-id="6aoTHiVzblTpJ7o04sa8tI" value><!--pnid:29ku5daIBeBsVqXY1y6FBU-->全部库存地点</option></select>
+        <select data-page-node-id="R3ZrcPmSel01" data-no-cache="1" id="rc-f-pm"><option data-page-node-id="R3ZrcPmOpt01" value><!--pnid:G3Wmvt2DH7jSaVz9uHa0Va--><!--pnid:R3ZrcPmPnid01--><!--pnid:03QeuGQ7nRtOO6PUMEaCWt-->全部纸机</option></select>
+        <select data-page-node-id="CkELg2yZMHc4XKFTU7b8sf" data-no-cache="1" id="rc-f-wh"><option data-page-node-id="JjBFusPn51l8nl2nfi3IvC" value><!--pnid:ryB7EqZ4xBlk7yMyHE1TkG-->全部仓储类型</option></select>
+        <span data-page-node-id="F4dCSFCZ8FlCWQCgewirS9" class="tip"><!--pnid:EKjZXRhYZTioYXETnDE8RF-->②=SAP账(I10) ③=AWMS实物 ④=MES实物(I4M) ｜ 资材库②vs③ · 线边库②vs③+④</span>
+        <label data-page-node-id="aFhKcJqXzRwV9mLpQ3nB8T" class="tip" style="cursor:pointer; user-select:none"><input data-page-node-id="bGjLdKwXzRvT9nMqP4oC7U" data-no-cache="1" id="rc-archived" type="checkbox" style="vertical-align:-2px; margin:0 4px 0 0"><!--pnid:V5SzEZmK691PXvf7Q716Pq-->含历史归档</label>
+        <select data-page-node-id="cHkJdLwXzRvT9nMqP5oD8V" data-no-cache="1" id="rc-arch-range" style="display:none"><option data-page-node-id="dIlKdMwXzRvT9nMqP6pE9W" selected value="m0"><!--pnid:eJmLdMwXzRvT9nMqP7qF0X-->本月1号至今</option><option data-page-node-id="fKnMdMwXzRvT9nMqP8rG1Y" value="m1"><!--pnid:gLnMdMwXzRvT9nMqP9sH2Z-->上月1号至今</option><option data-page-node-id="hMoMdMwXzRvT9nMqP10tI3a" value="q1"><!--pnid:zaGd730b0Cg8S9GchfDFnc--><!--pnid:iNpMdMwXzRvT9nMqP11uJ4b--><!--pnid:3XAys7W2r0kHMJ4zzGui7b-->近三个月</option><option data-page-node-id="jNqMdMwXzRvT9nMqP12vK5c" value="h1"><!--pnid:e9xGMdJLns6U1rLTtq4sq1--><!--pnid:kOrMdMwXzRvT9nMqP13wL6d--><!--pnid:1pwnzSNl80gYRBHX4MUG7Z-->近半年</option><option data-page-node-id="lOrMdMwXzRvT9nMqP14xM7e" value="y0"><!--pnid:VpwT1uTnAernL43NqNry8b--><!--pnid:mPsMdMwXzRvT9nMqP15yN8f--><!--pnid:OZbS68kgo27dQe8ElPNYqz-->年初至今</option></select>
+      </div>
+
+      <div data-page-node-id="T4ppJJi36JAwlnth23FqYw" class="panel">
+        <div data-page-node-id="mgDa08tV5kbWcWh8RYlxMK" class="p-head">
+          <span data-page-node-id="wP3U3ZqhXxMarZJzhdEre4" class="t"><!--pnid:SRORbk6vyJ0Gxel97ojqT9-->对账明细列表<span data-page-node-id="R3ZallSub001" class="c" style="margin-left:8px"><!--pnid:ZTFZfizOScu3VPCKa4uGwJ-->每日定点快照全量台账（含账实一致行）· 不产生差异单号、不做进度处理</span></span>
+          <span data-page-node-id="frkKZmFOerThqWq0AB9yME" class="c" id="rc-count"><!--pnid:GoxsQ4Qev3wsVC2R3obNee-->–</span>
+        </div>
+        <div data-page-node-id="HC7bMvEixQI5C9J4rCxL1v" class="scroll-x">
+          <div data-page-node-id="ul6kUk7VCbdBUxmTaC10Ir" class="state" id="rc-state"><!--pnid:ay6j0VkAPUEBGCs8YHXhoQ-->数据加载中…</div>
+          <table data-page-node-id="tWyUtVtCBmS3eNLxDn2Iws" id="rc-table" style="display:none">
+            <thead data-page-node-id="O4tfuj73Jx1FOP4oVAEHcl"><tr data-page-node-id="DGEubLMlnjuzfCZ9xFSIE0">
+              <th data-page-node-id="hsxBlUIa9inSDGJvsS64kM"><!--pnid:nhDNRGfKzqUP3OenRV7NOx-->对账日期</th><th data-page-node-id="R3Zplant001" title="公司代码下的工厂（AWMS 组织口径）"><!--pnid:ywRDIAV9Ygrkq88yRpzwIy-->工厂</th><th data-page-node-id="R3Zsl002" title="1字头=资材仓 · 3字头=线边现场库"><!--pnid:H20XF0lOGD0jBnS7vaBjMh-->库存地点</th><th data-page-node-id="R3ZrcPmTh01" title="纸机维度（宁波 PM1/PM2，组织配置映射）"><!--pnid:keKOCSUlBxkldqIwSgzYPU--><!--pnid:R3ZrcPmThPnid01--><!--pnid:DqOSZdmywYrk9ShD6KArTC-->纸机</th><th data-page-node-id="R3Zwh003"><!--pnid:yC9TXW2YrQcU3EEYbSoWDY-->仓储类型</th><th data-page-node-id="mxJ0tlWRb6HP8TODkG3u4O"><!--pnid:DML4kFPnq7GKCOyqrYh8gC-->物料</th><th data-page-node-id="R3Zbatch004"><!--pnid:dxmA0vf7TcSMk1tTZplYvx-->批次</th>
+              <th data-page-node-id="I4gjT2suJtjSFU2RbNvA14" title="②SAP IM 账务库存（I10 定点查询）" style="text-align:right"><!--pnid:pEpq7gcHA0YltSsLaTlImn-->②SAP账面</th><th data-page-node-id="21waH1QOxGnKMfYg3Vkipj" title="③AWMS 实物台账" style="text-align:right"><!--pnid:SQcwp1pVH3tg9hQLIhW0qN-->③AWMS实物</th><th data-page-node-id="xOia0FJ0RBwtiJhGk5kh55" title="④MES 实物库存（I4M 定点读取，线边段）" style="text-align:right"><!--pnid:OyDoKbyxthzxt6BENgQs8T-->④MES实物</th>
+              <th data-page-node-id="ugpnD6Zq67wwgHBOXAMkjZ" style="text-align:right"><!--pnid:33dg9n8YZZEBJKz7xY8NqH-->差异数量</th><th data-page-node-id="Ng3RbsLV5s8ASTEnbMtFck" title="资材库②vs③ · 线边库②vs③+④"><!--pnid:Jd1YlreUM0tw3ysbpkw4lr-->对账结果</th>
+            </tr></thead>
+            <tbody data-page-node-id="v7W2ED9FopDZx1MkKAIKU8" id="rc-body"></tbody>
+          </table>
+        </div>
+        <div data-page-node-id="IFXkEoVPHHTAMjj4Ow2yal" class="p-foot">
+          <span data-page-node-id="PrrTC8aeJjFZKsYCdgutva" class="info" id="rc-page-info"></span>
+          <div data-page-node-id="OldSgv4pHwy2mwtdYsWmfH" class="pager" id="rc-pager"></div>
+        </div>
+      </div>
+
+      <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv1" class="panel" id="rc-m-panel" style="margin-top:14px">
+        <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv2" class="p-head">
+          <span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv3" class="t"><span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv4" class="blk-badge zc"><!--pnid:FCQbi0P9fDiAlIe708upKp-->资材</span><!--pnid:99BS064YzQ1YQ9K7oCRaxN-->资材库对账<span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv7" class="c" style="margin-left:8px"><!--pnid:kxRdXX4UyQU1M4I0ascwcy-->SAP IM 1字头库存地点数量 匹配 AWMS 1字头库存地点数量 · 资材侧独立立案追踪</span></span>
+          <span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv9" class="c" id="rc-m-count"><!--pnid:ZKbGMzGVXP4vxd12Gksosz-->–</span>
+        </div>
+        <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv11" class="scroll-x">
+          <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv12" class="state" id="rc-m-state"><!--pnid:fAYNspGMgNXZtYNTwlaHLi-->数据加载中…</div>
+          <table data-page-node-id="KRIMgPnlXaBawTjA3nyBFv14" id="rc-m-table" style="display:none">
+            <thead data-page-node-id="KRIMgPnlXaBawTjA3nyBFv15"><tr data-page-node-id="KRIMgPnlXaBawTjA3nyBFv16">
+              <th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv17"><!--pnid:eOYOL33MELfictKzWx9rCT-->对账日期</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv19"><!--pnid:S5bq8Zn72yKNckHwwe7jRC-->差异单号</th><th data-page-node-id="R3ZmPlant010" title="公司代码下的工厂（AWMS 组织口径）"><!--pnid:YRfIs3GPoAjuyv3bUjdTyK-->工厂</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv21" title="1字头库存地点（AWMS 管辖物料仓）"><!--pnid:oA58vyapqR2PhmxKppjLwH-->库存地点</th><th data-page-node-id="R3ZrcPmTh02" title="纸机维度（宁波 PM1/PM2，组织配置映射）"><!--pnid:yGy22cSkInLmTvjc9Oy2uq--><!--pnid:R3ZrcPmThPnid02--><!--pnid:lSUISe6qgdeFgW8CIuG7LS-->纸机</th><th data-page-node-id="R3ZmWh011"><!--pnid:oPgyWynGU9606iUQt6LU0n-->仓储类型</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv25"><!--pnid:Lib7cyjMiE79oNMdZRF9yP-->物料</th><th data-page-node-id="R3ZmBatch012"><!--pnid:eY5YZJU9ShbCH8pXoEZWgJ-->批次</th>
+              <th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv27" title="②SAP IM 账务库存（I10 定点查询，1字头库存地点）" style="text-align:right"><!--pnid:Cb3jlk70CFlpQcN0SYHLlM-->②SAP账面</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv29" title="③AWMS 实物台账（1字头库存地点）" style="text-align:right"><!--pnid:cYCxIbKRbhUo5AYNWz99zA-->③AWMS实物</th>
+              <th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv31" style="text-align:right"><!--pnid:CzRSjmz4FzMTOkJILB0y4c-->差异数量</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv33" title="公式：②−③，④MES 不适用"><!--pnid:CaCCFJ8X9Aq91tZvpuEPwN-->对账结果</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv35" title="差异单处理进度（OA 审批流）：①引擎判定≠一致→自动生成差异单【待处置】②责任人领单→【处置中】③处置完成提交→挂OA审批【待复核】④审批通过→【已闭环】；已闭环+次日对账回归一致→自动转历史归档"><!--pnid:WfBfY6U0KaEXWfWeTdgy6T-->处理进度</th>
+            </tr></thead>
+            <tbody data-page-node-id="KRIMgPnlXaBawTjA3nyBFv37" id="rc-m-body"></tbody>
+          </table>
+        </div>
+        <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv38" class="p-foot">
+          <span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv39" class="info" id="rc-m-page-info"></span>
+          <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv40" class="pager" id="rc-m-pager"></div>
+        </div>
+      </div>
+
+      <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv41" class="panel" id="rc-e-panel" style="margin-top:14px">
+        <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv42" class="p-head">
+          <span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv43" class="t"><span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv44" class="blk-badge xb"><!--pnid:5WLMjaSA9tffRHX1bZK8VA-->线边</span><!--pnid:3YrtjE7XEsovMQnQBiLbJu-->线边库对账<span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv47" class="c" style="margin-left:8px"><!--pnid:cAUSXNhbzk0b82YsUMNd1B-->SAP IM 3字头库存地点数量 匹配 AWMS 3字头库存地点数量 + MES 实物数量（I4M 定点读取）· 线边侧独立立案追踪</span></span>
+          <span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv49" class="c" id="rc-e-count"><!--pnid:fymQqUSRBly1fME4hR8a7r-->–</span>
+        </div>
+        <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv51" class="scroll-x">
+          <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv52" class="state" id="rc-e-state"><!--pnid:5eq0Us14JXZLnSO24g3E9x-->数据加载中…</div>
+          <table data-page-node-id="KRIMgPnlXaBawTjA3nyBFv54" id="rc-e-table" style="display:none">
+            <thead data-page-node-id="KRIMgPnlXaBawTjA3nyBFv55"><tr data-page-node-id="KRIMgPnlXaBawTjA3nyBFv56">
+              <th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv57"><!--pnid:MCTZABCOEyd4hKO2fc5LzA-->对账日期</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv58"><!--pnid:zps3hnz45XYWZPr0WbRtrE-->差异单号</th><th data-page-node-id="R3ZePlant020" title="公司代码下的工厂（AWMS 组织口径）"><!--pnid:IvFFhH8QSbGAVJH4mq3GsQ-->工厂</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv60" title="3字头库存地点（线边现场库，实物由 MES 接管）"><!--pnid:zzJPMWp72NSgXWWIC8IFln-->库存地点</th><th data-page-node-id="R3ZrcPmTh03" title="纸机维度（宁波 PM1/PM2，组织配置映射）"><!--pnid:3nvmsFRZTMEEo1W3v7YsK8--><!--pnid:R3ZrcPmThPnid03--><!--pnid:shuqIOrIEauFh8bKrJT4zj-->纸机</th><th data-page-node-id="R3ZeWh021"><!--pnid:ZJfaX4t3H5uIRaQzhZWK0n-->仓储类型</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv64"><!--pnid:nIXghiuWbgc8fFWRtZPDss-->物料</th><th data-page-node-id="R3ZeBatch022"><!--pnid:cai8X8nhJRZYS0EsVs4Dlc-->批次</th>
+              <th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv66" title="②SAP IM 账务库存（I10 定点查询，3字头库存地点）" style="text-align:right"><!--pnid:r7hIYeNx1f2xzWVqMjTcim-->②SAP账面</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv68" title="③AWMS 3字头库存地点数量" style="text-align:right"><!--pnid:YR54UAlNP1Ewek0zq3gZIv-->③AWMS实物</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv70" title="④MES 实物数量（I4M 定点读取，线边段）" style="text-align:right"><!--pnid:vlWLgouNfPe5PIuFy2hFyT-->④MES实物</th>
+              <th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv72" style="text-align:right"><!--pnid:oCHfB6eiEFxe9bs7UHihK1-->差异数量</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv74" title="公式：②−(③+④)"><!--pnid:KowhCF04EGgg54oF05i6GY-->对账结果</th><th data-page-node-id="KRIMgPnlXaBawTjA3nyBFv76" title="差异单处理进度（OA 审批流）：①引擎判定≠一致→自动生成差异单【待处置】②责任人领单→【处置中】③处置完成提交→挂OA审批【待复核】④审批通过→【已闭环】；已闭环+次日对账回归一致→自动转历史归档"><!--pnid:oPHrkCRZgc3WWOg43leXDF-->处理进度</th>
+            </tr></thead>
+            <tbody data-page-node-id="KRIMgPnlXaBawTjA3nyBFv77" id="rc-e-body"></tbody>
+          </table>
+        </div>
+        <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv78" class="p-foot">
+          <span data-page-node-id="KRIMgPnlXaBawTjA3nyBFv79" class="info" id="rc-e-page-info"></span>
+          <div data-page-node-id="KRIMgPnlXaBawTjA3nyBFv80" class="pager" id="rc-e-pager"></div>
+        </div>
+      </div>
+    </div>
+
+    <!--pnid:XRtnPInFobmnk1bDXUhAxv--><!-- ════ 视图三：差异处置工作站 ════ -->
+    <div data-page-node-id="B8LasnzGRd4Vjx96kImZzS" class="view" id="view-disp">
+      <div data-page-node-id="Y6qxhXkSvg2iNFoUuiaoXE" class="v-head">
+        <div data-page-node-id="3CPll656e7TrcNt5vPf8Xr" class="v-title"><!--pnid:GhL1sbjB4v3dWVF50XAMJn-->差异处置<span data-page-node-id="OqQ9fRrPskgkoIoqoLycfV" class="sub"><!--pnid:7DyTBVvfR9fgpgx6YZclnx-->承接对账差异 → 领单 → 引导处置 → 复核闭环</span></div>
+        <div data-page-node-id="R97qIgoMRuck9MmPQkpDnX" class="v-badge"><!--pnid:joIKqFwsxgYHehvAtsyEtS-->更新时间 <span data-page-node-id="n2Ng9nPAwRl1lRZTxpub0v" id="disp-sync"><!--pnid:hPfrRdkmmmLSBvvHpD8mTI-->–</span></div>
+      </div>
+
+      <div data-page-node-id="Pm8aAavKEpnpHhKm0ChJZp" class="cards c5">
+        <div data-page-node-id="JFbyxCr2g6FJ9ZukFYfQsH" class="card c-red"><div data-page-node-id="kt9LnTiqVXQWtCpnXqlhkJ" class="num" data-sp-bindable="database" data-sp-database-id="fDr6nYMlCqYXbYkIT5KBPy" id="dp-kpi-total"><!--pnid:MG4Ll4MMekmv6Awpb5kblS-->–</div><div data-page-node-id="fBKnFUM7Z4IVSeT8Ty7Idc" class="lab"><!--pnid:6DsRYYmbIp472xCzQ68gzz-->差异总数</div><div data-page-node-id="QY569wXbQNxSDjub1S2aff" class="hint"><!--pnid:m6FIA3NzKsCNW6wwL6St9s-->含全部状态</div></div>
+        <div data-page-node-id="4lDUZNBD86fEnYthkQ2BIj" class="card c-gold"><div data-page-node-id="7BDHxez0HxZrXhXkdiRGAj" class="num" data-sp-bindable="database" data-sp-database-id="fDr6nYMlCqYXbYkIT5KBPy" id="dp-kpi-open"><!--pnid:JjdLe3hHenBoXNb5iY9TOx-->–</div><div data-page-node-id="7klvC26CqvYwm5Ujj7jyx9" class="lab"><!--pnid:wmzyihIO3eFVKRGVOQqKna-->待处理</div><div data-page-node-id="IMGuwg7qGA7ZUVLVUXRj2A" class="hint"><!--pnid:dhzwopqsWyOqr4sAcJCjqF-->待处置+处置中</div></div>
+        <div data-page-node-id="1RVIl1QIFSsXvSRRnNBIIT" class="card c-blue"><div data-page-node-id="r4Y8zAr2fuKNYxPb8a0SFp" class="num" data-sp-bindable="database" data-sp-database-id="fDr6nYMlCqYXbYkIT5KBPy" id="dp-kpi-review"><!--pnid:KPHPIFsGuL2eTiDa55jDid-->–</div><div data-page-node-id="JnziWQ3xA9uaPHJUDWcAjb" class="lab"><!--pnid:fMqmf3wKLAlRfRbTLdfQbB-->待复核</div><div data-page-node-id="cXXDjWNyGxd0dvDTGkzxjG" class="hint"><!--pnid:AAt1GmaJFLKrmAVIfMfY6O-->处置完成待审核</div></div>
+        <div data-page-node-id="hxJ1MHcs7P7Ys8H1Sr45jq" class="card c-green"><div data-page-node-id="endgotO4T0ntQKXV65vJRc" class="num" data-sp-bindable="database" data-sp-database-id="fDr6nYMlCqYXbYkIT5KBPy" id="dp-kpi-closed"><!--pnid:6LhNoQQhQmWMD1W96aJR2A-->–</div><div data-page-node-id="gx3xr3XwJMuP0ATQReXCXH" class="lab"><!--pnid:XC5usrhKVMkrAP2HUHfr3M-->已闭环</div><div data-page-node-id="xO0Ga9vGnCokGcz2lqVWyt" class="hint"><!--pnid:zI102T9roBEIXBjstdrc02-->复核通过归档</div></div>
+        <div data-page-node-id="4lHTwpNfzgkuCgZm4EgP9U" class="card c-gray"><div data-page-node-id="Noi34seHnK2yCeFDDLxPGv" class="num" data-sp-bindable="database" data-sp-database-id="fDr6nYMlCqYXbYkIT5KBPy" id="dp-kpi-rate"><!--pnid:ok5QdreuShn1I89U6i6AvX-->–</div><div data-page-node-id="QHiZkNvhtcRITICZnDqLz1" class="lab"><!--pnid:rTvwZZsXTrpLEfo6gn9FBX-->闭环率</div><div data-page-node-id="L9G4nLBXxrwMSh6cuBi4EX" class="hint"><!--pnid:qGZZ1MbbqwQVhmTS0nFShK-->已闭环/总数</div></div>
+      </div>
+
+      <div data-page-node-id="0VtCrA9xpzIZq0ftEiEQYz" class="toolbar">
+        <select data-page-node-id="FKtfhMJNqPRN1c9yqbWmQN" data-no-cache="1" id="dp-f-status"><option data-page-node-id="H8Tp5vE1GNCG1RcWQaCu3J" value><!--pnid:p7SFFFJzJ9SSEzgpdoWGPB-->全部处理进度</option></select>
+        <select data-page-node-id="8PYyoQOJU3jNiwUZr9Si5S" data-no-cache="1" id="dp-f-plant"><option data-page-node-id="KRR6LIzOn6JBMhkQZZQxk6" value><!--pnid:McgLl8pE506yY7iedUeMRp-->全部工厂</option></select>
+        <select data-page-node-id="ME8DUngxwreg4ljJsvQrks" data-no-cache="1" id="dp-f-sl"><option data-page-node-id="hxogqNk2aiEhdAqyZFtqsV" value><!--pnid:jQ8Z3RLM5ynfvV9BFxHybS-->全部库存地点</option></select>
+        <select data-page-node-id="R3ZdpPmSel01" data-no-cache="1" id="dp-f-pm"><option data-page-node-id="R3ZdpPmOpt01" value><!--pnid:ufwrBPomjQAp6NaGHhRoHL--><!--pnid:R3ZdpPmPnid01--><!--pnid:A3LHvM6ZGpCGkybjHOFAqi-->全部纸机</option></select>
+        <select data-page-node-id="wIBosS0KmqNEY1FNV8rKuS" data-no-cache="1" id="dp-f-company"><option data-page-node-id="vpw5ZRWf9NwgdSixWxqgbG" value><!--pnid:nWn4Dt1qF0gzjNEOewSs5N-->全部仓储类型</option></select>
+        <select data-page-node-id="D4ZfRange010" data-no-cache="1" id="dp-f-range"><option data-page-node-id="D4ZfRangeOpt011" value><!--pnid:qkYatl1CcQu65LWoRdWDAm-->全部异常归属</option></select>
+        <input data-page-node-id="qiWfLCaOKDWiVAsjy0AGqz" data-no-cache="1" id="dp-kw" placeholder="搜差异单号/物料">
+        <button data-page-node-id="bHZZAStJRVvBENLK9eWTaj" class="btn primary" id="dp-new"><!--pnid:MnfvTk3hXp00sF9er1JDm7-->＋ 新增差异单</button>
+        <span data-page-node-id="cP9YAQAQDuBp62AUpK7zuX" class="tip"><!--pnid:JPLu7jFQVUm2huitSmPmKA-->操作实时落表留痕</span>
+      </div>
+
+      <div data-page-node-id="x7LpjetbYXjl0RjWh1fG3h" class="layout-2col">
+        <div data-page-node-id="Fmg9HdoX8vo0OQgPL4flQX" class="panel">
+          <div data-page-node-id="R0TdRWrPp3k1TcJRA3dJxj" class="p-head">
+            <span data-page-node-id="ocrs2Hz7N9kXy9J7U0ASUn" class="t"><!--pnid:6eTZ7yoZBMNsVwXcp7aU6I-->差异任务队列</span>
+            <span data-page-node-id="GdHnt0ICy3cAhinRFjMOlW" class="c" id="dp-count"><!--pnid:PUTlncZFJjR8F2zM3TQkUD-->–</span>
+          </div>
+          <div data-page-node-id="ZhryPNryO1CSZyzOC7wSOU" class="scroll-x">
+            <div data-page-node-id="MqG0pcJtc7Ew7mksNX3FO1" class="state" id="dp-state"><!--pnid:SSVpHNFqer2sIK5wWrAxZz-->数据加载中…</div>
+            <table data-page-node-id="8qxfDKESXzqW3MvGS50b4N" id="dp-table" style="display:none">
+              <thead data-page-node-id="JyjQ5GmOnfZlK2ZBa2rxS9"><tr data-page-node-id="F90Iw0ibtdVaSfHLz1MKnA">
+                <th data-page-node-id="4OypbC8k73gVozyHep0B9x"><!--pnid:VFq7iU7AUIzvrCLYOtKi96-->差异单号</th><th data-page-node-id="svwMTOehiCW87CqMLirGZC"><!--pnid:yZNWu0tMrKkwbGf5yzdAdT-->类型</th><th data-page-node-id="D4Zplant001" title="公司代码下的工厂（AWMS 组织口径）"><!--pnid:n8zHamf9Z9N3iajZE0UMcu-->工厂</th><th data-page-node-id="D4Zsl002" title="1字头=资材仓 · 3字头=线边现场库"><!--pnid:vHvmjyLfwGfhmCldsG5TD7-->库存地点</th><th data-page-node-id="R3ZdpPmTh01" title="纸机维度（宁波 PM1/PM2，组织配置映射）"><!--pnid:jzWLJ8ORLPT3h1SBgp5f5a--><!--pnid:R3ZdpPmThPnid01--><!--pnid:iPjrskWEpbqoPCHFHSIrGL-->纸机</th><th data-page-node-id="D4Zwh003"><!--pnid:gEkuFh3nzslAcKWeylK17E-->仓储类型</th><th data-page-node-id="ExHNPYIe206bJZFxy8zsxm"><!--pnid:q6PrFXD4WANwAx7pBXoEUr-->物料</th><th data-page-node-id="D4Zbatch004"><!--pnid:0nRN5J3T04gcYYKX7RHjYf-->批次</th>
+                <th data-page-node-id="G9pI8QSP6GT8aaBLLNjMSR" title="②SAP账面 / ③AWMS实物 / ④MES实物（线边段）" style="text-align:right"><!--pnid:pXaLjTFIW7zO0tQMW6DCDZ-->账/实(②/③/④)</th><th data-page-node-id="RpvgtYBXEDkb2LEX4VmTfv" title="差异数量 = ② −（③+④线边）或 ② − ③（资材）" style="text-align:right"><!--pnid:r0xFFb96ugUnSoWq8Apy6D-->对账结果</th><th data-page-node-id="iaBhB92z8Hgpn7BU6ppUaB" title="处置动作推进（待处置→处置中→待复核(OA)→已闭环）"><!--pnid:ySKkSO8a0foDO71ZiMsOz3-->处理进度</th><th data-page-node-id="9Oz5AUGK3MjHGnPOQfaU9R"><!--pnid:HeD3pIIHvxLsrRsNs7Hc58-->责任人</th>
+              </tr></thead>
+              <tbody data-page-node-id="RHEQhMnejWrTDQvDWFFjOK" id="dp-body"></tbody>
+            </table>
+          </div>
+          <div data-page-node-id="K4Mj4jUbNEpEh90tTJrcIW" class="p-foot">
+            <span data-page-node-id="bmmpSHKzpaBbnSirCQ7xou" class="info" id="dp-page-info"></span>
+            <div data-page-node-id="iopNcUSzj1pNj81x44DtsP" class="pager" id="dp-pager"></div>
+          </div>
+        </div>
+
+        <div data-page-node-id="GGtMZUqFCw3Oy3LfHYOVdd" class="detail" id="dp-detail">
+          <div data-page-node-id="k9QJyFSISGaDkEinIWSraI" class="dp-empty"><!--pnid:12goRsdnNV3aMFVQClFDni-->← 在左侧选择一条差异任务<br data-page-node-id="NSbUlyARyx3v3kFsFeTIFn"><!--pnid:Ukdcy8qMBWN24bQtEF6gxW-->开始处置作业</div>
+        </div>
+      </div>
+
+      <div data-page-node-id="gObesms4yxc1XjJnnzrRIS" class="mask" id="dp-mask">
+        <div data-page-node-id="iFuz02qKg1vpxkwTEjtQeW" class="modal">
+          <h3 data-page-node-id="OyUeNa0btpNehJ0890Chaw"><!--pnid:dd2AVUnuLvDEFw8UjEg4eB-->新增差异单</h3>
+          <div data-page-node-id="HWKXREOYzzL34M6e9eocwc" class="sub"><!--pnid:DSCEknmrThXKSdLSJnR44K-->手工补录驾驶舱下发之外的差异（操作留痕，供测试流转）</div>
+          <div data-page-node-id="54uHRZSZ3oEhISphCkU6Ju" class="grid">
+            <div data-page-node-id="W1g1BL5d94E7GxmHwIAkIq"><label data-page-node-id="RkEQEEbAPwAPO070Mmwjea"><!--pnid:CHLoTTytN9AoGi9JqihF9t-->差异类型</label><select data-page-node-id="ys0Y0pttbdRh8IaKtVLquu" id="np-type"><option data-page-node-id="TwpcUz8MylySSLvNx5gjyH" value><!--pnid:tmdEkLh7XsJTIP3CQm7bLk-->请选择</option></select></div>
+            <div data-page-node-id="zO57nP7cyzGhiIUAFUD4Rd"><label data-page-node-id="JOorsBVBgLVjJyOG1Y5jD7"><!--pnid:OGqFgS9xFrBjm5aTuIxJ39-->异常归属</label><select data-page-node-id="1lXQuKJHsv0DYcZ8CqHwYc" id="np-range"><option data-page-node-id="TqpjendXqnQu9jPaWR4i0v" value><!--pnid:owf39IDnk130x1dwinWsX6-->请选择</option></select></div>
+            <div data-page-node-id="CKWFhl49263bsFeeSxaJS7"><label data-page-node-id="tFg6Rokx86BKuSWxEx4YWK"><!--pnid:v3hydhn2UCUjVOb2TLhx2Z-->公司</label><select data-page-node-id="HAUIMU0WWm9vqVqfUToU40" id="np-company"><option data-page-node-id="xRUNWZUwVs42WqnSzT6Tf9" value><!--pnid:LYnu8h5T0n0EdzYOzhcnsF-->请选择</option></select></div>
+            <div data-page-node-id="GGfkdMkbMziqqMu1vVeVBw"><label data-page-node-id="vjcWYz0UGI4nLx4iExl7vB"><!--pnid:JzmMdIotIE5h0nhJVtJW6T-->仓储类型</label><select data-page-node-id="2p3Pz8VsnTnTbKSmlO0ddZ" id="np-wh"><option data-page-node-id="cd1IYQ6TrCDBK1boC2f5Nn" value><!--pnid:IpYyWqqjTYrYXuKeCzCTCD-->请选择</option></select></div>
+            <div data-page-node-id="gq6zfGuoUkJMyVNCbcTHKM"><label data-page-node-id="rm1Uc5JzoilM9KFici94st"><!--pnid:f90N2tzLseH6GlVzKkgkJY-->工厂</label><select data-page-node-id="wk76DFkkJ13kc4scuQ7sGi" id="np-plant"><option data-page-node-id="whrV33GWPmItv92eWD137T" value><!--pnid:XgHAtUSr3KOWyWGkf9GuOW-->请选择</option></select></div>
+            <div data-page-node-id="oVg7SUVqpOqPAtOCKTe04l"><label data-page-node-id="G3ZCtGvO5PQMsz1bgZgETf"><!--pnid:rBwNjjjIR8zunX0qV8ZHL1-->库存地点</label><select data-page-node-id="bPA4hxNCNkcAA9FWCePER2" id="np-sl"><option data-page-node-id="fVz6hbE8oU6nghevcB47GJ" value><!--pnid:Vr3jevmPzByhXBZDpoNOH1-->请选择</option></select></div>
+            <div data-page-node-id="R3ZnpPmDiv01"><label data-page-node-id="R3ZnpPmLab01"><!--pnid:DwVFVaEVUBsoguLC2yRvtj--><!--pnid:R3ZnpPmPnid01--><!--pnid:UpWpE22C6Blsh2mz55e5dy-->纸机</label><select data-page-node-id="R3ZnpPmSel01" id="np-pm"><option data-page-node-id="R3ZnpPmOpt01" value><!--pnid:RFU8a5N33dQMEsdZpBl6fu--><!--pnid:R3ZnpPmOptPnid01--><!--pnid:vxbEaCeZtFSOJdqjQ07s3P-->请选择</option></select></div>
+            <div data-page-node-id="dvnBNZnmZNSNMkeV93mSG5"><label data-page-node-id="Nfxy1sgvxjwAtHCpejNYP7"><!--pnid:XVz8I7Z6s10LCT1ZA4MpYA-->物料</label><input data-page-node-id="z8HGodNj476UDIjo5DXbbe" id="np-mcode" placeholder="如 M-CHEM-0117"></div>
+            <div data-page-node-id="GelbubWO5toESJoL6DvQJx"><label data-page-node-id="wc1GJI1sxKkoFCyuMU1ns0"><!--pnid:1PkC5B8sEBcJZfueIypUrm-->物料名称</label><input data-page-node-id="kne9favPqQIP0dL1kgthSS" id="np-mname" placeholder="如 过氧化氢（27.5%）"></div>
+          </div>
+          <div data-page-node-id="hSX4cYKA8YwQTGaCAbEYtP" class="row3" style="margin-top:4px">
+            <div data-page-node-id="JiJCYB4aTxA4OWvCQEt1Os"><label data-page-node-id="cxJLOR4gKiomfRAbnynsae"><!--pnid:Wfme4Oaf28IqSCDlRFWpQM-->SAP 账面数量</label><input data-page-node-id="gUX2qO5HM2Suk6CzhXNDLq" id="np-sapq" placeholder="0.00" step="0.01" type="number"></div>
+            <div data-page-node-id="uhuZZgPcSVEPDPGT5SxAY3"><label data-page-node-id="qCeFjMaMaZCIaFbNmrjx9c"><!--pnid:FkbdZ1KwoU0vBJ7hakmx32-->AWMS 实物数量</label><input data-page-node-id="Qhol3vWQkvswebz9gKAwhy" id="np-awmsq" placeholder="0.00" step="0.01" type="number"></div>
+            <div data-page-node-id="cp4NrehvfmdlwAh2OrHYVa"><label data-page-node-id="A3YmV6h2uAtelolo6LvNDj"><!--pnid:L0mPj57vx78sm6cRoyVAp0-->MES 实物数量</label><input data-page-node-id="P20JL1M65XVJapxvW6ARmQ" id="np-mesq" placeholder="线边段填写" step="0.01" type="number"></div>
+          </div>
+          <div data-page-node-id="jPqKdLwXzRvT9nMqP16zQ9f" class="row3" style="margin-top:4px">
+            <div data-page-node-id="kQrLdMwXzRvT9nMqP17aR0g"><label data-page-node-id="lRsMdMwXzRvT9nMqP18bS1h"><!--pnid:XYfljkBd2BNbiUUj8SIbVd--><!--pnid:mStMdMwXzRvT9nMqP19cT2i--><!--pnid:lzy3kD8avnESW17oPkOY4B-->差异数量（自动）</label><input data-page-node-id="nPUMdMwXzRvT9nMqP20dU3j" id="np-diff" placeholder="—" readonly></div>
+            <div data-page-node-id="oUvMdMwXzRvT9nMqP21eV4k"><label data-page-node-id="pVwMdMwXzRvT9nMqP22fW5l"><!--pnid:fhBtrEaa00IJ0ccsPRGjiW--><!--pnid:qXxMdMwXzRvT9nMqP23gX6m--><!--pnid:OVOPsZZn3fZPkgyN3XkVbc-->对账日期</label><input data-page-node-id="rYyMdMwXzRvT9nMqP24hY7n" id="np-rcdate" type="date"></div>
+          </div>
+          <div data-page-node-id="wnb2uJZGkC8gwh4DxJro9s" class="calc" id="np-calc"><!--pnid:1jgtRBXDR26WUylvY6lJsm-->差异数量 = |SAP − AWMS|，方向自动判定</div>
+          <div data-page-node-id="yLntSrBYLLdI1IcEG83JbM" class="foot">
+            <button data-page-node-id="4W8qifubu9NLSRTL50fJJU" class="btn" id="np-cancel"><!--pnid:cHIe0A6uveUsoKRmui55K3-->取消</button>
+            <button data-page-node-id="qU5PqR7KNXMQC6M9b78KHE" class="btn primary" id="np-submit"><!--pnid:BmOPvFWhvXEPNHIphB3oJY-->提交差异单</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--pnid:NTKRbyYGDJWqDmcknvTARv--><!-- ════ 视图四：模式二 · 过账在途豁免监控工作站 ════ -->
+    <div data-page-node-id="EuvrCHKQklrrTKCqznWBFj" class="view" id="view-exempt">
+      <div data-page-node-id="kz8aXwshmTm1O9xDC8GRie" class="v-head">
+        <div data-page-node-id="1CO9bW30GMkqHAxjf3OlIf" class="v-title"><!--pnid:aQFH654RNNuim0ZuYLH0Xb-->过账在途豁免监控<span data-page-node-id="eiHoG0VatSLJNbizWLzi24" class="sub"><!--pnid:tL62RFOsS74MfSOwJm8XhY-->模式二 · I6 已发 / I7 未回的在途单据不纳入当日差异 · 豁免清单单独计时监控（超时阈值拟 2h · v0.17 待定）</span></div>
+        <div data-page-node-id="AhD9y44P1zSpQTVjN0dXtB" class="v-badge"><!--pnid:o2aqiyxArCKn9NRNdw0NAQ-->更新时间 <span data-page-node-id="2oqyuyirKB7Yq9jj0ag5xC" id="ex-sync"><!--pnid:uiCiE1NCuTEeApAu3Zcn7q-->–</span></div>
+      </div>
+
+      <div data-page-node-id="oPa4cgxuPA5lVYnYHFhWLU" class="cards c6">
+        <div data-page-node-id="fCQlAmrHJJqm6WIkOvLPSp" class="card c-blue"><div data-page-node-id="QHiBB8IhwR4woUQk5C625V" class="num" data-sp-bindable="database" data-sp-database-id="cx7MyMBwM4xMKCw74pdBE6" id="ex-kpi-total"><!--pnid:wtAEUoDRBwkHWnNaXWxAxP-->–</div><div data-page-node-id="DKL05z8hswcHtDmVaBMVY2" class="lab"><!--pnid:ZhrMkZyhb7QaMJ5Pbfpmij-->在途单据（I6已发·I7未回）</div><div data-page-node-id="wK0vwwQa3iVBb3rPRsEIac" class="hint"><!--pnid:m58v6PKpLuXjF4LHrfIXuN-->本时点存量 · 场景 a–e</div></div>
+        <div data-page-node-id="eOcACor9woSejm3qf5jco2" class="card c-green"><div data-page-node-id="sHQKs54BIbeEP24vucjWrt" class="num" data-sp-bindable="database" data-sp-database-id="cx7MyMBwM4xMKCw74pdBE6" id="ex-kpi-ok"><!--pnid:6LdvegUFoHNsU6bWe7gOi3-->–</div><div data-page-node-id="FWbIEPOts028hUa0mTF6vz" class="lab"><!--pnid:UZdzuG59nhiDMlRYRCNW2s-->正常豁免中</div><div data-page-node-id="Z9syUz6otU7Ruzuk73DkSz" class="hint"><!--pnid:d4BbvlVf6mZ0qVNUPM2Pms-->≤ 2h（拟）· 不纳入当日差异</div></div>
+        <div data-page-node-id="ZMKUFXNYcAPOdRByX6r0Cg" class="card c-gold"><div data-page-node-id="GWrgbG5WETdfn2b7U5VoQv" class="num" data-sp-bindable="database" data-sp-database-id="cx7MyMBwM4xMKCw74pdBE6" id="ex-kpi-near"><!--pnid:n1pYT9mSeWPgJyhy7IE0W9-->–</div><div data-page-node-id="xYfiRcIEPxO2z5UNTl5Zld" class="lab"><!--pnid:jX0fVtiiPMrBzNKUQRpDeq-->临近超时</div><div data-page-node-id="dQhUIiN0gT7OvVmWJakmtQ" class="hint"><!--pnid:OLxXtkdW5iGKrfgM2o3dCD-->剩余 &lt; 30min · 预警提醒</div></div>
+        <div data-page-node-id="3TzMx5UcWQ5iPPoPcfs3ug" class="card c-red"><div data-page-node-id="ZCcI4cAZnIHXj05fsuzERm" class="num" data-sp-bindable="database" data-sp-database-id="cx7MyMBwM4xMKCw74pdBE6" id="ex-kpi-late"><!--pnid:KwoTmrU5OTkWEVw6Sp8Bgq-->–</div><div data-page-node-id="d9Yp9niRvDYS1ETrCpzYhs" class="lab"><!--pnid:t7lSQHIdHVpJn9ACTp9H2w-->已超时</div><div data-page-node-id="Mag2qO1c4hJnDt3XjR8QlA" class="hint"><!--pnid:MNGma59olHqZ9PQ8vSFhur-->&gt; 2h（拟）· 告警升级挂责任人</div></div>
+        <div data-page-node-id="R0aH32zDHZKEV3tYko66rX" class="card c-teal"><div data-page-node-id="JXs2Cv8U0j7gyVI0CxgodW" class="num" data-sp-bindable="database" data-sp-database-id="cx7MyMBwM4xMKCw74pdBE6" id="ex-kpi-closed"><!--pnid:oVBIin1161Pte81Jmu5xRt-->–</div><div data-page-node-id="XLcRoug78Vl9k8ipXyqq8f" class="lab"><!--pnid:V0PBOp2tavFcpc4WKhyofl-->今日双完成闭合</div><div data-page-node-id="kh2tHkAKNeuMMFXnAlCh0F" class="hint"><!--pnid:zth1uiw3WLTm8WrT5hhLun-->I7 已过账 · 豁免解除</div></div>
+        <div data-page-node-id="kAwG8w9oRClilj2ToYtDKH" class="card c-red"><div data-page-node-id="eUEAs8cdp67cOunR8lHGPh" class="num" data-sp-bindable="database" data-sp-database-id="cx7MyMBwM4xMKCw74pdBE6" id="ex-kpi-fail"><!--pnid:2YSxX3ZpMChSVy5lZjtF8d-->–</div><div data-page-node-id="9ldfVeh6sJsWotxW5loKvZ" class="lab"><!--pnid:uSExb0eEt1ZXgpgiiHozI5-->失败转差异</div><div data-page-node-id="NHM6T8p8fMQrhu3uxo1xrY" class="hint"><!--pnid:yMSbJD6RoNCDLyKNekdnxV-->I7 失败类 · 转模式一 · R1 补偿链</div></div>
+      </div>
+
+      <div data-page-node-id="WEcV67q5D1R0ML4J4EUVHA" class="toolbar">
+        <select data-page-node-id="UJMNYeMKc8MJvlOZZsNk0x" data-no-cache="1" id="ex-f-status"><option data-page-node-id="aro0kPbke0XG0JvCCLoInR" value><!--pnid:60Hfid3u2dS6KkcaFnsgrK-->全部豁免状态</option></select>
+        <select data-page-node-id="ALG2GoZdNbiJj4332L5Jne" data-no-cache="1" id="ex-f-scen"><option data-page-node-id="LpMRYDCAZZbxJzPs3Gkl2q" value><!--pnid:uHNzNZt4wBudRcnl9dL1HU-->全部场景码</option></select>
+        <select data-page-node-id="eqeUCIoXECiyrGTvyB3VsF" data-no-cache="1" id="ex-f-plant"><option data-page-node-id="ky872hPMy4TBRkZdDupuTd" value><!--pnid:LhmkAW2XJbeYooksPeMWws-->全部工厂</option></select>
+        <select data-page-node-id="UMKrWgIp0pzFcsqiuTRNS0" data-no-cache="1" id="ex-f-sl"><option data-page-node-id="FMGmRvHUBk5b0VD7MfWIiA" value><!--pnid:XuGJGk4KHwFsp4ZJmfkjmO-->全部库存地点</option></select>
+        <select data-page-node-id="R3ZexPmSel01" data-no-cache="1" id="ex-f-pm"><option data-page-node-id="R3ZexPmOpt01" value><!--pnid:48jOtuVx5qmHaWTUQiXt0M--><!--pnid:R3ZexPmPnid01--><!--pnid:rJMBzXA45ly6ogymL10aAn-->全部纸机</option></select>
+        <select data-page-node-id="SBog6Ykbzy87kUDdhYGfoW" data-no-cache="1" id="ex-f-timeout"><option data-page-node-id="xsvdvIjdNbJ4ZIhKu8vx7d" value><!--pnid:OMQcAnmSY2ceQ6zcnnBVdw-->全部超时监控</option></select>
+        <input data-page-node-id="ko9NMGQAGFMwnXQZhdb2GT" data-no-cache="1" id="ex-kw" placeholder="搜监控单号 / 物料 / 批次">
+        <span data-page-node-id="GduCxdvP8M2H9dYv7HSB7p" class="tip"><!--pnid:Ei4aIC4vvJBp8EC7tLlodo-->豁免引擎：I7.REF_MSG = I6.MSG_ID（UUID 配对）· 在途 = NOW − I6 发出时点</span>
+      </div>
+
+      <div data-page-node-id="DfvZx5vHQ1m6v9OQtIkttV" class="panel">
+        <div data-page-node-id="UVD1lylRCjZT9z1W5bgLDe" class="p-head">
+          <span data-page-node-id="5tJrUD6r9n1zi13v41ZvNC" class="t"><!--pnid:F8F4xPeZHaJaGpm9m7Vpt4-->在途豁免监控清单 · 一行六块结构</span>
+          <span data-page-node-id="fdq8dPCkmVZ50B79Z41Fnf" class="c" id="ex-count"><!--pnid:BLbAvEeVcD0komozDdRLw8-->–</span>
+        </div>
+        <div data-page-node-id="Q4hpSZk9clq6Dth9fXcZzB" class="scroll-x">
+          <div data-page-node-id="p9WUk5PRQccI3tnZ4fFzWu" class="state" id="ex-state"><!--pnid:2QhZg2b6bmvCAKp3eIPE65-->数据加载中…</div>
+          <table data-page-node-id="yVHVQ9815WQEd3pPoNEvhj" id="ex-table" style="display:none">
+            <thead data-page-node-id="wkvhacFIyIsbDsg9m6pspa"><tr data-page-node-id="2dEnoieNpFDESgeakuYb4P">
+              <th data-page-node-id="feyM5hPDiXyxpYDow2AGZb" title="监控维度：工厂 / 仓储类型 / 库存地点 / 纸机 / 物料 / 批次"><!--pnid:LEPLeafKxxzSLXuZjNG0zO-->① 监控维度</th>
+              <th data-page-node-id="wSYeCL4DZIiNGrZYRY4llF" title="I6 过账触发：场景码 a–e × 移动类型 × 过账数量，I6 发出时点 = 计时起点 T0"><!--pnid:UQiy8ubPyTacSNjl7mXsZ5-->② I6 过账触发</th>
+              <th data-page-node-id="F4cKk8rHbikrW7l2nkfjZg" title="I7 过账执行结果（6 类状态 + 凭证号），I7 回传时点 = 止表 T1"><!--pnid:9BBEV4Wt7BjsOGQleoXyiv-->③ I7 过账应答</th>
+              <th data-page-node-id="csCWtu0jAuDNuwwQFkOWgf" title="在途时长 = 当前时点 − I6 发出时点（I7 回传则 = T1 − T0）" style="text-align:right"><!--pnid:pczy52jICBZlM9IWavkmis-->④ 在途时长</th>
+              <th data-page-node-id="XegHNEdedm0j7IkDPg40d9" title="I6↔I7 配对三态：豁免中 / 双完成闭合 / 失败转差异"><!--pnid:DOYeaDcgXeXPSS96CFxVrq-->⑤ 豁免状态</th>
+              <th data-page-node-id="PHXJgfRC6vPsTMgtDHg9gf" title="阈值拟 2h（v0.17 待定）：正常窗口 / 临近超时（剩&lt;30min）/ 已超时（告警升级）"><!--pnid:wW4uGnm3GS31lhQDpWxvKK-->⑥ 超时监控</th>
+              <th data-page-node-id="jlPwDRslwSduKWYI6XkiLE"><!--pnid:hfbnH97cF1OKmc8jWWaUC3-->差异处置</th>
+            </tr></thead>
+            <tbody data-page-node-id="mietk0zrIkbUsYK73yKR3i" id="ex-body"></tbody>
+          </table>
+        </div>
+        <div data-page-node-id="44cDhIG7ge0XNf7QsVlRyf" class="p-foot">
+          <span data-page-node-id="vRhn92Y73sy7ojirO1WHey" class="info" id="ex-page-info"></span>
+          <div data-page-node-id="WfUb0vbHbcMjEx9D79rnB5" class="pager" id="ex-pager"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer data-page-node-id="A8WUvqu1yFokaxEFQ2NUkP" class="pfoot">
+      <span data-page-node-id="Z9lwPMScmqKeE0Wh9OfQD7"><!--pnid:8TGuGk3tHHNk9mM4t8dNqV-->原物料实物管理平台 · 网页原型 V0.1（种子数据演示，接口 I10 对账下发 / I4M 实物直读 / I4 处置回写 / I4S 复核回写均为模拟）</span>
+      <span data-page-node-id="VT0j02ltjbqehpNOharRXA"><!--pnid:XLaDpSG996rggpbvcshUc2-->上游参照：对账驾驶舱-模式一-每日定点对账 / 模式二-过账在途豁免监控</span>
+    </footer>
+  </div>
+</div>
+
+<div data-page-node-id="fMOqsvO50TvD862URdCF3F" class="toast" id="toast"></div>
+
+<script data-page-node-id="nq76zriC0i5kt6tLBDib8L" data-pnid-children="QLdGEtrlH10vCQnW2oMGi4">
+(function(){
+  'use strict';
+  var db = (window.__SMART_PAGE__ && window.__SMART_PAGE__.database) ? window.__SMART_PAGE__.database : null;
+  var DB_INV  = '2mg7IGktEjmY6DfB5vGKDX';   /* AWMS实物库存表 */
+  var DB_RC2  = 'm0xKbPUTV0vsUgKC8bQHxZ';   /* 对账结果表-每日定点快照 */
+  var DB_RECON= 'hp4z5gwhfhqjfVerBeFfZk';   /* AWMS对账明细表 */
+  var DB_DISP = 'fDr6nYMlCqYXbYkIT5KBPy';   /* 差异处置工作站-任务表 */
+  var DB_EX   = 'cx7MyMBwM4xMKCw74pdBE6';   /* 过账在途豁免监控表（模式二） */
+  var CACHE_KEY = 'sp_form_platform_' + location.pathname;
+  var SCHEMA = {};        /* { dbId: { options:{field:[{text,id}]}, optId:{field:{text:id}} } } */
+  var PAGE_SIZE = 8;
+  var inv = { rows: [], page: 1, rcSnap: {} };
+  var rc  = { rows: [], allRows: [], page: 1, pageM: 1, pageE: 1, showArchived: false, snap: {} };
+  var disp = { rows: [], page: 1, currentId: null, acting: false };
+  var ex = { rows: [], page: 1 };
+  var $ = function(id){ return document.getElementById(id); };
+  var qsa = function(root, sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+  var refreshTimer = null;
+
+  function toast(msg, isErr){
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = isErr ? 'toast err show' : 'toast show';
+    setTimeout(function(){ t.className = 'toast'; }, 2600);
+  }
+  function nowIso(){ return new Date().toISOString(); }
+  function fmtDate(iso){
+    if(!iso) return '—';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso);
+    function p(n){ return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+  }
+  function fmtTime(iso){
+    if(!iso) return '—';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso);
+    function p(n){ return n < 10 ? '0' + n : '' + n; }
+    return fmtDate(iso) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function fmtNum(v){
+    if(v == null || isNaN(v)) return '—';
+    return String(Math.round(v * 100) / 100);
+  }
+  function setText(id, text){ var el = $(id); if(el) el.textContent = text; }
+  function markBind(el, dbId){
+    el.setAttribute('data-sp-bindable', 'database');
+    el.setAttribute('data-sp-database-id', dbId);
+  }
+  function setBind(id, dbId, val){
+    var el = $(id);
+    if(!el) return;
+    el.textContent = val;
+    markBind(el, dbId);
+  }
+  function mk(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function mkTag(cls, text){ return mk('span', 'tag ' + cls, text || '—'); }
+  function txt(s){ return document.createTextNode(s); }
+  function append(parent, children){
+    children.forEach(function(c){ if(c) parent.appendChild(c); });
+    return parent;
+  }
+  function clearChildren(el){ while(el && el.firstChild) el.removeChild(el.firstChild); }
+
+  /* ════ 视图切换 ════ */
+  function switchView(name){
+    qsa(document, '.nav-item').forEach(function(n){
+      n.className = n.getAttribute('data-view') === name ? 'nav-item on' : 'nav-item';
+    });
+    qsa(document, '.view').forEach(function(v){
+      v.className = v.id === 'view-' + name ? 'view on' : 'view';
+    });
+  }
+
+  /* ════ schema 加载与下拉渲染 ════ */
+  function applySchema(dbId, schema){
+    var options = {}, optId = {};
+    (schema.properties || []).forEach(function(field){
+      if((field.type === 'select' || field.type === 'multi_select') && field.config && field.config.options){
+        options[field.name] = field.config.options;
+        var map = {};
+        field.config.options.forEach(function(opt){ map[opt.text] = opt.id; });
+        optId[field.name] = map;
+      }
+    });
+    SCHEMA[dbId] = { options: options, optId: optId };
+  }
+  function loadSchemaInv(){
+    return db.getSchema({ databaseId: '2mg7IGktEjmY6DfB5vGKDX' }).then(function(schema){ applySchema(DB_INV, schema); })
+      .catch(function(err){ console.error('[database] 库存schema失败:', err); toast('表结构加载失败，下拉选项可能不全', true); });
+  }
+  function loadSchemaRecon(){
+    return db.getSchema({ databaseId: 'hp4z5gwhfhqjfVerBeFfZk' }).then(function(schema){ applySchema(DB_RECON, schema); })
+      .catch(function(err){ console.error('[database] 对账schema失败:', err); toast('表结构加载失败，下拉选项可能不全', true); });
+  }
+  function loadSchemaDisp(){
+    return db.getSchema({ databaseId: 'fDr6nYMlCqYXbYkIT5KBPy' }).then(function(schema){ applySchema(DB_DISP, schema); })
+      .catch(function(err){ console.error('[database] 处置schema失败:', err); toast('表结构加载失败，下拉选项可能不全', true); });
+  }
+  function loadSchemaRc2(){
+    return db.getSchema({ databaseId: 'm0xKbPUTV0vsUgKC8bQHxZ' }).then(function(schema){ applySchema(DB_RC2, schema); })
+      .catch(function(err){ console.error('[database] 对账快照schema失败:', err); });
+  }
+  function loadSchemaEx(){
+    return db.getSchema({ databaseId: 'cx7MyMBwM4xMKCw74pdBE6' }).then(function(schema){ applySchema(DB_EX, schema); })
+      .catch(function(err){ console.error('[database] 豁免schema失败:', err); });
+  }
+  function fillSelect(elId, dbId, fieldName, useIdAsValue){
+    var el = $(elId);
+    var meta = SCHEMA[dbId];
+    if(!el || !meta || !meta.options[fieldName]) return;
+    var opts = meta.options[fieldName];
+    var firstLabel = el.options[0] ? el.options[0].textContent : '请选择';
+    clearChildren(el);
+    el.appendChild(mk('option', null, firstLabel));
+    el.options[0].value = '';
+    opts.forEach(function(opt){
+      var o = mk('option', null, opt.text);
+      o.value = useIdAsValue ? opt.id : opt.text;
+      el.appendChild(o);
+    });
+  }
+  function renderAllSelects(){
+    /* 库存视图 */
+    fillSelect('inv-f-plant', DB_INV, '工厂', false);
+    fillSelect('inv-f-mat', DB_INV, '物料分类', false);
+    fillSelect('inv-f-sl', DB_INV, '库存地点', false);
+    fillSelect('inv-f-pm', DB_INV, '纸机', false);
+    fillSelect('inv-f-wh', DB_INV, '仓储类型', false);
+    fillSelect('inv-f-whno', DB_INV, '仓库号', false);
+    fillSelect('inv-f-rc', DB_RC2, '对账结果', false);
+    /* 对账视图 */
+    fillSelect('rc-f-status', DB_RECON, '处理进度', false);
+    fillSelect('rc-f-plant', DB_RECON, '工厂', false);
+    fillSelect('rc-f-sl', DB_RECON, '库存地点', false);
+    fillSelect('rc-f-pm', DB_RECON, '纸机', false);
+    fillSelect('rc-f-wh', DB_RECON, '仓储类型', false);
+    /* 处置视图 */
+    fillSelect('dp-f-status', DB_DISP, '处理进度', false);
+    fillSelect('dp-f-plant', DB_DISP, '工厂', false);
+    fillSelect('dp-f-sl', DB_DISP, '库存地点', false);
+    fillSelect('dp-f-pm', DB_DISP, '纸机', false);
+    fillSelect('dp-f-company', DB_DISP, '仓储类型', false);
+    fillSelect('dp-f-range', DB_DISP, '异常归属', false);
+    fillSelect('np-type', DB_DISP, '差异类型', true);
+    fillSelect('np-range', DB_DISP, '异常归属', true);
+    fillSelect('np-company', DB_DISP, '公司', true);
+    fillSelect('np-wh', DB_DISP, '仓储类型', true);
+    fillSelect('np-plant', DB_DISP, '工厂', true);
+    fillSelect('np-sl', DB_DISP, '库存地点', true);
+    fillSelect('np-pm', DB_DISP, '纸机', true);
+    /* 豁免视图（模式二） */
+    fillSelect('ex-f-status', DB_EX, '豁免状态', false);
+    fillSelect('ex-f-scen', DB_EX, '场景码', false);
+    fillSelect('ex-f-plant', DB_EX, '工厂', false);
+    fillSelect('ex-f-sl', DB_EX, '库存地点', false);
+    fillSelect('ex-f-pm', DB_EX, '纸机', false);
+    fillSelect('ex-f-timeout', DB_EX, '超时监控', false);
+  }
+
+  /* ════ 通用：全量分页拉取 ════ */
+  function pageStep(r, recur, startCursor, acc, guard){
+    acc = acc.concat(r.results || []);
+    var next = r.nextCursor;
+    if(r.hasMore && next && next !== startCursor && (r.results || []).length){
+      return recur(next, acc, guard + 1);
+    }
+    return acc;
+  }
+  function invLoadAll(startCursor, acc, guard){
+    acc = acc || []; guard = guard || 0;
+    if(guard > 100) return Promise.resolve(acc);
+    return db.query({ databaseId: '2mg7IGktEjmY6DfB5vGKDX', sorts: [{ property: '物料', direction: 'descending' }], pageSize: 200, startCursor: startCursor })
+      .then(function(r){ return pageStep(r, invLoadAll, startCursor, acc, guard); })
+      .catch(function(err){ console.error('[database] 库存数据加载失败:', err); return acc; });
+  }
+  function reconLoadAll(startCursor, acc, guard){
+    acc = acc || []; guard = guard || 0;
+    if(guard > 100) return Promise.resolve(acc);
+    return db.query({ databaseId: 'hp4z5gwhfhqjfVerBeFfZk', sorts: [{ property: '对账日期', direction: 'descending' }], pageSize: 200, startCursor: startCursor })
+      .then(function(r){ return pageStep(r, reconLoadAll, startCursor, acc, guard); })
+      .catch(function(err){ console.error('[database] 对账数据加载失败:', err); return acc; });
+  }
+  function dispLoadAll(startCursor, acc, guard){
+    acc = acc || []; guard = guard || 0;
+    if(guard > 100) return Promise.resolve(acc);
+    return db.query({ databaseId: 'fDr6nYMlCqYXbYkIT5KBPy', sorts: [{ property: '差异单号', direction: 'descending' }], pageSize: 200, startCursor: startCursor })
+      .then(function(r){ return pageStep(r, dispLoadAll, startCursor, acc, guard); })
+      .catch(function(err){ console.error('[database] 处置数据加载失败:', err); return acc; });
+  }
+  function rcSnapLoadAll(startCursor, acc, guard){
+    acc = acc || []; guard = guard || 0;
+    if(guard > 100) return Promise.resolve(acc);
+    return db.query({ databaseId: 'm0xKbPUTV0vsUgKC8bQHxZ', sorts: [{ property: '对账日期', direction: 'descending' }], pageSize: 200, startCursor: startCursor })
+      .then(function(r){ return pageStep(r, rcSnapLoadAll, startCursor, acc, guard); })
+      .catch(function(err){ console.error('[database] 对账快照加载失败:', err); return acc; });
+  }
+  function exLoadAll(startCursor, acc, guard){
+    acc = acc || []; guard = guard || 0;
+    if(guard > 100) return Promise.resolve(acc);
+    return db.query({ databaseId: 'cx7MyMBwM4xMKCw74pdBE6', sorts: [{ property: 'I6发出时点', direction: 'descending' }], pageSize: 200, startCursor: startCursor })
+      .then(function(r){ return pageStep(r, exLoadAll, startCursor, acc, guard); })
+      .catch(function(err){ console.error('[database] 豁免数据加载失败:', err); return acc; });
+  }
+
+  /* ════ 通用：前端分页渲染器 ════ */
+  function renderPager(pagerId, pageInfoId, total, page, onPage){
+    var pager = $(pagerId);
+    clearChildren(pager);
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    var prev = mk('button', 'pg-btn', '‹');
+    prev.disabled = page <= 1;
+    prev.addEventListener('click', function(){ onPage(page - 1); });
+    pager.appendChild(prev);
+    var shown = [];
+    function addBtn(p){
+      if(shown.indexOf(p) !== -1) return;
+      shown.push(p);
+      var b = mk('button', 'pg-btn' + (p === page ? ' on' : ''), String(p));
+      b.addEventListener('click', function(){ onPage(p); });
+      pager.appendChild(b);
+    }
+    var i;
+    for(i = 1; i <= pages; i++){
+      if(i <= 2 || i > pages - 2 || Math.abs(i - page) <= 1) addBtn(i);
+      else if(shown[shown.length - 1] !== '…'){
+        pager.appendChild(txt('…'));
+        shown.push('…');
+      }
+    }
+    var next = mk('button', 'pg-btn', '›');
+    next.disabled = page >= pages;
+    next.addEventListener('click', function(){ onPage(page + 1); });
+    pager.appendChild(next);
+    var info = mk('span', 'pg-info', '第 ' + page + ' / ' + pages + ' 页');
+    pager.appendChild(info);
+    setText(pageInfoId, '共 ' + total + ' 条 · 每页 ' + PAGE_SIZE + ' 条');
+  }
+
+  /* ═══════════ 视图一：库存查询 ═══════════ */
+  function invFiltered(){
+    var kw = $('inv-kw').value.trim().toLowerCase();
+    var plant = $('inv-f-plant').value, mat = $('inv-f-mat').value;
+    var sl = $('inv-f-sl').value, wh = $('inv-f-wh').value, rc = $('inv-f-rc').value, whno = $('inv-f-whno').value;
+    var pm = $('inv-f-pm').value;
+    return inv.rows.filter(function(r){
+      if(plant && r['工厂'] !== plant) return false;
+      if(mat && r['物料分类'] !== mat) return false;
+      if(sl && r['库存地点'] !== sl) return false;
+      if(pm && r['纸机'] !== pm) return false;
+      if(wh && r['仓储类型'] !== wh) return false;
+      if(whno && r['仓库号'] !== whno) return false;
+      if(rc && invRcOf(r) !== rc) return false;
+      if(kw){
+        var hay = ((r['物料'] || '') + ' ' + (r['物料名称'] || '') + ' ' + (r['仓位'] || '')).toLowerCase();
+        if(hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function invStateTag(s){
+    var cls = {'良品':'tg-ok','待检':'tg-wait','冻结':'tg-hold'}[s] || 'tg-gray';
+    return mkTag(cls, s || '—');
+  }
+  function buildRcKey(r){
+    return [r['工厂'], r['库存地点'], r['物料'], r['批次']].join('|');
+  }
+  function invRcOf(r){
+    var s = inv.rcSnap[buildRcKey(r)];
+    return s ? s : '未对账';
+  }
+  function invRcTag(s){
+    var cls = {'账实一致':'tg-ok','有账无物':'tg-danger','有物无账':'tg-wait','MES实物未更新':'tg-blue'}[s] || 'tg-gray';
+    return mkTag(cls, s || '—');
+  }
+  function renderInv(){
+    var rows = invFiltered();
+    var stEl = $('inv-state'), tbEl = $('inv-table'), body = $('inv-body');
+    if(rows.length === 0){
+      stEl.style.display = 'block';
+      stEl.textContent = inv.rows.length === 0 ? '暂无库存数据' : '当前筛选条件下无匹配库存';
+      tbEl.style.display = 'none';
+      setText('inv-count', '0 条');
+      clearChildren($('inv-pager'));
+      setText('inv-page-info', '');
+      return;
+    }
+    stEl.style.display = 'none';
+    tbEl.style.display = 'table';
+    if(inv.page > Math.ceil(rows.length / PAGE_SIZE)) inv.page = 1;
+    var start = (inv.page - 1) * PAGE_SIZE;
+    var slice = rows.slice(start, start + PAGE_SIZE);
+    clearChildren(body);
+    var frag = document.createDocumentFragment();
+    slice.forEach(function(r){
+      var tr = document.createElement('tr');
+      append(tr, [
+        (function(){ var c = mk('td','mono'); c.textContent = r['物料'] || '—'; return c; })(),
+        (function(){ var c = mk('td'); c.textContent = r['物料名称'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['规格型号'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['物料分类'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['公司'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['工厂'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['库存地点'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['纸机'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['仓储类型'] || '—'; return c; })(),
+        (function(){ var c = mk('td','mono'); c.textContent = r['仓位'] || '—'; return c; })(),
+        (function(){ var c = mk('td','mono'); c.textContent = r['批次'] || '—'; return c; })(),
+        (function(){ var c = mk('td','num-r mono'); c.textContent = fmtNum(r['AWMS实物']); return c; })(),
+        (function(){ var c = mk('td'); c.textContent = r['单位'] || '—'; return c; })(),
+        (function(){ var c = mk('td'); c.appendChild(invStateTag(r['库存状态'])); return c; })(),
+        (function(){ var c = mk('td'); c.appendChild(invRcTag(invRcOf(r))); return c; })()
+      ]);
+      frag.appendChild(tr);
+    });
+    body.appendChild(frag);
+    setText('inv-count', rows.length + ' / ' + inv.rows.length + ' 条');
+    renderPager('inv-pager', 'inv-page-info', rows.length, inv.page, function(p){ inv.page = p; renderInv(); });
+  }
+  function invKpi(){
+    db.aggregate({
+      databaseId: '2mg7IGktEjmY6DfB5vGKDX',
+      aggregates: [
+        { name: 'total', type: 'count' },
+        { name: 'hold', type: 'count', filter: { or: [
+          { property: { property: '库存状态', select: { equals: '冻结' } } },
+          { property: { property: '库存状态', select: { equals: '待检' } } }
+        ] } },
+        { name: 'wh', type: 'count', groupBy: '仓储类型' }
+      ]
+    }).then(function(rsp){
+      var m = {};
+      (rsp.results || []).forEach(function(it){ m[it.name] = it.value; });
+      var skuSet = {};
+      inv.rows.forEach(function(r){ if(r['物料']) skuSet[r['物料']] = 1; });
+      setBind('inv-kpi-skus', DB_INV, Object.keys(skuSet).length);
+      setBind('inv-kpi-total', DB_INV, m.total || 0);
+      setBind('inv-kpi-hold', DB_INV, m.hold || 0);
+      setBind('inv-kpi-wh', DB_INV, (m.wh || []).length);
+    }).catch(function(err){ console.error('[database] 库存KPI失败:', err); });
+  }
+  function refreshInv(){
+    return invLoadAll().then(function(rows){
+      inv.rows = rows;
+      return rcSnapLoadAll().then(function(snaps){
+        inv.rcSnap = {};
+        snaps.forEach(function(s){
+          var k = buildRcKey(s);
+          if(!inv.rcSnap[k]) inv.rcSnap[k] = s['对账结果'];
+        });
+        renderInv();
+        invKpi();
+        setText('inv-sync', fmtTime(nowIso()));
+      });
+    }).catch(function(err){
+      console.error('[database] 库存加载失败:', err);
+      $('inv-state').style.display = 'block';
+      $('inv-state').textContent = '数据加载失败，请刷新页面重试';
+    });
+  }
+  function exportInvCsv(){
+    var rows = invFiltered();
+    var header = ['物料','物料名称','规格型号','物料分类','公司','工厂','库存地点','纸机','仓储类型','仓位','批次','AWMS实物','单位','库存状态','对账结果'];
+    var lines = [header.join(',')];
+    rows.forEach(function(r){
+      lines.push(header.map(function(h){
+        var v = r[h] == null ? '' : String(h === '对账结果' ? invRcOf(r) : r[h]);
+        if(v.indexOf(',') !== -1 || v.indexOf('"') !== -1) v = '"' + v.replace(/"/g, '""') + '"';
+        return v;
+      }).join(','));
+    });
+    try{
+      var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'AWMS实物库存_' + fmtDate(nowIso()).replace(/-/g,'') + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 200);
+      toast('已导出 ' + rows.length + ' 条库存明细（CSV）');
+    }catch(e){
+      toast('导出失败：' + e.message, true);
+    }
+  }
+
+  /* ═══════════ 视图二：对账明细 ═══════════ */
+    /* 归档时间范围 → 起始日期（含） */
+  function rcArchSince(){
+    var v = $('rc-arch-range') ? $('rc-arch-range').value : 'm0';
+    var d = new Date();
+    if(v === 'm0'){ d = new Date(d.getFullYear(), d.getMonth(), 1); }
+    else if(v === 'm1'){ d = new Date(d.getFullYear(), d.getMonth() - 1, 1); }
+    else if(v === 'q1'){ d = new Date(d.getFullYear(), d.getMonth() - 2, 1); }
+    else if(v === 'h1'){ d = new Date(d.getFullYear(), d.getMonth() - 5, 1); }
+    else if(v === 'y0'){ d = new Date(d.getFullYear(), 0, 1); }
+    return d;
+  }
+  function rcFiltered(){
+    var kw = $('rc-kw').value.trim().toLowerCase();
+    var st = $('rc-f-status').value, pl = $('rc-f-plant').value;
+    var sl = $('rc-f-sl').value, wh = $('rc-f-wh').value;
+    var pm = $('rc-f-pm').value;
+    var since = rc.showArchived ? rcArchSince() : null;
+    return rc.rows.filter(function(r){
+      if(rc.showArchived === false && rcArchived(r)) return false;
+      if(since && r['处理进度'] === '已闭环' && rcArchived(r)){
+        var dt = r['对账日期'] ? new Date(r['对账日期']) : null;
+        if(dt && dt < since) return false;
+      }
+      if(st && r['处理进度'] !== st) return false;
+      if(pl && r['工厂'] !== pl) return false;
+      if(sl && r['库存地点'] !== sl) return false;
+      if(pm && r['纸机'] !== pm) return false;
+      if(wh && r['仓储类型'] !== wh) return false;
+      if(kw){
+        var hay = ((r['差异单号'] || '') + ' ' + (r['物料'] || '') + ' ' + (r['物料名称'] || '')).toLowerCase();
+        if(hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function rcStatusTag(s){
+    var cls = {'待处置':'tg-danger','处置中':'tg-wait','待复核':'tg-blue','已闭环':'tg-ok'}[s] || 'tg-gray';
+    return mkTag(cls, s || '—');
+  }
+  function rcDiffTag(s){
+    var cls = {'账实一致':'tg-ok','有账无物':'tg-danger','有物无账':'tg-wait','MES实物未更新':'tg-blue'}[s] || 'tg-gray';
+    return mkTag(cls, s || '—');
+  }
+  /* 行分类：线边库（3字头）→ 线边块；其余（1字头资材库）→ 资材块 */
+  function rcIsEdge(r){ return r['异常归属'] === '线边库（3字头）'; }
+  function rcCellDate(r){ var c = mk('td','mono'); c.textContent = fmtDate(r['对账日期']); return c; }
+  function rcCellDoc(r){ var c = mk('td','mono'); c.textContent = r['差异单号'] || '—'; return c; }
+  function rcCellPlant(r){ var c = mk('td','dim'); c.textContent = r['工厂'] || '—'; return c; }
+  function rcCellSl(r){ var c = mk('td','dim'); c.textContent = r['库存地点'] || '—'; return c; }
+  function rcCellPm(r){ var c = mk('td','dim'); c.textContent = r['纸机'] || '—'; return c; }
+  function rcCellWh(r){ var c = mk('td','dim'); c.textContent = r['仓储类型'] || '—'; return c; }
+  function rcCellBatch(r){ var c = mk('td','mono'); c.textContent = r['来源批次'] || '—'; return c; }
+  function rcSnapCellBatch(r){ var c = mk('td','mono'); c.textContent = r['批次'] || '—'; return c; }
+  function rcSnapCellSap(r){ var c = mk('td','num-r mono'); c.textContent = fmtNum(r['SAP账面数量']); return c; }
+  function rcCellMat(r){
+    var c = mk('td');
+    c.appendChild(txt(r['物料名称'] || '—'));
+    c.appendChild(document.createElement('br'));
+    c.appendChild(mk('span','mono sub-line', r['物料'] || ''));
+    return c;
+  }
+  function rcCellSap(r){ var c = mk('td','num-r mono'); c.textContent = fmtNum(r['账面数量']); return c; }
+  function rcCellAwms(r){ var c = mk('td','num-r mono'); c.textContent = fmtNum(r['AWMS实物数量']); return c; }
+  function rcCellMes(r){ var c = mk('td','num-r mono'); c.textContent = r['MES实物数量'] == null ? '—' : fmtNum(r['MES实物数量']); return c; }
+  function rcCellDiff(r){ var c = mk('td','num-r mono'); c.textContent = fmtNum(r['差异数量']); return c; }
+  function rcCellResult(r){ var c = mk('td'); c.appendChild(rcDiffTag(r['对账结果'])); return c; }
+  function rcCellProg(r){
+    var c = mk('td');
+    c.appendChild(rcStatusTag(r['处理进度']));
+    return c;
+  }
+  /* 全量明细（台账总览，数据源=每日定点快照表，含账实一致行）：仅展示对账事实，不产生差异单号、不做进度处理 */
+  function rcRowsAllCells(r){
+    return [rcCellDate(r), rcCellPlant(r), rcCellSl(r), rcCellPm(r), rcCellWh(r), rcCellMat(r), rcSnapCellBatch(r), rcSnapCellSap(r), rcCellAwms(r), rcCellMes(r), rcCellDiff(r), rcCellResult(r)];
+  }
+  /* 资材库对账（责任方：资材）：②−③，④不适用；异常单号+处理进度在此产生 */
+  function rcRowsMatCells(r){
+    return [rcCellDate(r), rcCellDoc(r), rcCellPlant(r), rcCellSl(r), rcCellPm(r), rcCellWh(r), rcCellMat(r), rcCellBatch(r), rcCellSap(r), rcCellAwms(r), rcCellDiff(r), rcCellResult(r), rcCellProg(r)];
+  }
+  /* 线边库对账（责任方：生产/线边）：②−(③+④)；异常单号+处理进度在此产生 */
+  function rcRowsEdgeCells(r){
+    return [rcCellDate(r), rcCellDoc(r), rcCellPlant(r), rcCellSl(r), rcCellPm(r), rcCellWh(r), rcCellMat(r), rcCellBatch(r), rcCellSap(r), rcCellAwms(r), rcCellMes(r), rcCellDiff(r), rcCellResult(r), rcCellProg(r)];
+  }
+  function rcRenderBlock(opt){
+    var rows = opt.rows;
+    var stEl = $(opt.stateId), tbEl = $(opt.tableId), body = $(opt.bodyId);
+    if(rows.length === 0){
+      stEl.style.display = 'block';
+      stEl.textContent = rc.rows.length === 0 && rc.allRows.length === 0 ? '暂无对账数据' : '当前筛选条件下无匹配单据';
+      tbEl.style.display = 'none';
+      setText(opt.countId, '0 条');
+      clearChildren($(opt.pagerId));
+      setText(opt.pageInfoId, '');
+      return;
+    }
+    stEl.style.display = 'none';
+    tbEl.style.display = 'table';
+    var page = opt.getPage();
+    if(page > Math.ceil(rows.length / PAGE_SIZE)){ page = 1; opt.setPage(1); }
+    var start = (page - 1) * PAGE_SIZE;
+    var slice = rows.slice(start, start + PAGE_SIZE);
+    clearChildren(body);
+    var frag = document.createDocumentFragment();
+    slice.forEach(function(r){
+      var tr = document.createElement('tr');
+      if(opt.clickable) tr.className = 'clickable';
+      if(opt.clickable) tr.setAttribute('data-rid', r._id);
+      append(tr, opt.cells(r));
+      if(!opt.snapSource && rcArchived(r)) tr.className = 'archived-row';
+      frag.appendChild(tr);
+    });
+    body.appendChild(frag);
+    var total = opt.snapSource ? rc.allRows.length : rc.rows.length;
+    setText(opt.countId, rows.length + ' / ' + total + ' 条');
+    renderPager(opt.pagerId, opt.pageInfoId, rows.length, page, function(p){ opt.setPage(p); renderRc(); });
+  }
+  /* 区一专用：快照表行按公共筛选条件过滤（不含差异单状态/归档逻辑） */
+  function rcSnapFiltered(){
+    var kw = $('rc-kw').value.trim().toLowerCase();
+    var pl = $('rc-f-plant').value, sl = $('rc-f-sl').value, wh = $('rc-f-wh').value;
+    var pm = $('rc-f-pm').value;
+    return rc.allRows.filter(function(r){
+      if(pl && r['工厂'] !== pl) return false;
+      if(sl && r['库存地点'] !== sl) return false;
+      if(pm && r['纸机'] !== pm) return false;
+      if(wh && r['仓储类型'] !== wh) return false;
+      if(kw){
+        var hay = ((r['物料'] || '') + ' ' + (r['物料名称'] || '')).toLowerCase();
+        if(hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function renderRc(){
+    var rowsAll = rcSnapFiltered();
+    var rows = rcFiltered();
+    var rowsM = rows.filter(function(r){ return !rcIsEdge(r); });
+    var rowsE = rows.filter(function(r){ return rcIsEdge(r); });
+    rcRenderBlock({ rows: rowsAll, cells: rcRowsAllCells, clickable: false, snapSource: true, stateId: 'rc-state', tableId: 'rc-table', bodyId: 'rc-body', countId: 'rc-count', pagerId: 'rc-pager', pageInfoId: 'rc-page-info', getPage: function(){ return rc.page; }, setPage: function(p){ rc.page = p; } });
+    rcRenderBlock({ rows: rowsM, cells: rcRowsMatCells, clickable: true, stateId: 'rc-m-state', tableId: 'rc-m-table', bodyId: 'rc-m-body', countId: 'rc-m-count', pagerId: 'rc-m-pager', pageInfoId: 'rc-m-page-info', getPage: function(){ return rc.pageM; }, setPage: function(p){ rc.pageM = p; } });
+    rcRenderBlock({ rows: rowsE, cells: rcRowsEdgeCells, clickable: true, stateId: 'rc-e-state', tableId: 'rc-e-table', bodyId: 'rc-e-body', countId: 'rc-e-count', pagerId: 'rc-e-pager', pageInfoId: 'rc-e-page-info', getPage: function(){ return rc.pageE; }, setPage: function(p){ rc.pageE = p; } });
+  }
+  function rcKpi(){
+    db.aggregate({
+      databaseId: 'hp4z5gwhfhqjfVerBeFfZk',
+      aggregates: [
+        { name: 'total', type: 'count' },
+        { name: 'wait', type: 'count', filter: { property: { property: '处理进度', select: { equals: '待处置' } } } },
+        { name: 'doing', type: 'count', filter: { property: { property: '处理进度', select: { equals: '处置中' } } } },
+        { name: 'review', type: 'count', filter: { property: { property: '处理进度', select: { equals: '待复核' } } } },
+        { name: 'closed', type: 'count', filter: { property: { property: '处理进度', select: { equals: '已闭环' } } } },
+        { name: 'qty', type: 'sum', property: '差异数量' }
+      ]
+    }).then(function(rsp){
+      var m = {};
+      (rsp.results || []).forEach(function(it){ m[it.name] = it.value; });
+      setBind('rc-kpi-total', DB_RECON, m.total || 0);
+      setBind('rc-kpi-wait', DB_RECON, m.wait || 0);
+      setBind('rc-kpi-doing', DB_RECON, m.doing || 0);
+      setBind('rc-kpi-review', DB_RECON, m.review || 0);
+      setBind('rc-kpi-closed', DB_RECON, m.closed || 0);
+      setBind('rc-kpi-qty', DB_RECON, fmtNum(m.qty));
+    }).catch(function(err){ console.error('[database] 对账KPI失败:', err); });
+  }
+  /* 归档判定：处理进度=已闭环 且 次日快照该维度回归「账实一致」→ 转历史归档 */
+  function rcArchived(r){
+    if(r['处理进度'] !== '已闭环') return false;
+    var key = [r['工厂'], r['库存地点'], r['物料'], r['来源批次']].join('|');
+    return rc.snap[key] === '账实一致';
+  }
+  function refreshRc(){
+    return Promise.all([reconLoadAll(), rcSnapLoadAll()]).then(function(res){
+      rc.rows = res[0].sort(function(a, b){
+        var ka = a['差异单号'] || '', kb = b['差异单号'] || '';
+        return kb.localeCompare(ka);
+      });
+      rc.allRows = res[1].sort(function(a, b){
+        var ka = a['对账日期'] || '', kb = b['对账日期'] || '';
+        return kb.localeCompare(ka);
+      });
+      rc.snap = {};
+      res[1].forEach(function(s){
+        var k = [s['工厂'], s['库存地点'], s['物料'], s['批次']].join('|');
+        if(!rc.snap[k]) rc.snap[k] = s['对账结果'];
+      });
+      renderRc();
+      rcKpi();
+      setText('recon-sync', fmtTime(nowIso()));
+    }).catch(function(err){
+      console.error('[database] 对账加载失败:', err);
+      $('rc-state').style.display = 'block';
+      $('rc-state').textContent = '数据加载失败，请刷新页面重试';
+    });
+  }
+  /* 对账行点击 → 跳转处置视图 */
+  function rcRowClick(rid){
+    var docNo = '';
+    for(var i = 0; i < rc.rows.length; i++){
+      if(rc.rows[i]._id === rid){ docNo = rc.rows[i]['差异单号'] || ''; break; }
+    }
+    switchView('disp');
+    toast('已切换到差异处置视图' + (docNo ? '（单据 ' + docNo + ' 对应任务请在队列中检索）' : ''));
+  }
+
+  /* ═══════════ 视图三：差异处置 ═══════════ */
+  function dispFiltered(){
+    var st = $('dp-f-status').value, pl = $('dp-f-plant').value;
+    var sl = $('dp-f-sl').value, wh = $('dp-f-company').value, rg = $('dp-f-range').value;
+    var pm = $('dp-f-pm').value;
+    var kw = $('dp-kw').value.trim().toLowerCase();
+    return disp.rows.filter(function(r){
+      if(rg && r['异常归属'] !== rg) return false;
+      if(st && r['处理进度'] !== st) return false;
+      if(pl && r['工厂'] !== pl) return false;
+      if(sl && r['库存地点'] !== sl) return false;
+      if(pm && r['纸机'] !== pm) return false;
+      if(wh && r['仓储类型'] !== wh) return false;
+      if(kw){
+        var hay = ((r['差异单号'] || '') + ' ' + (r['物料'] || '') + ' ' + (r['物料名称'] || '')).toLowerCase();
+        if(hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function dispStatusTag(st){
+    var cls = {'待处置':'tg-st1','处置中':'tg-st2','待复核':'tg-st3','已闭环':'tg-st4'}[st] || 'tg-gray';
+    return mkTag(cls, st || '—');
+  }
+  function renderDisp(){
+    var rows = dispFiltered();
+    var stEl = $('dp-state'), tbEl = $('dp-table'), body = $('dp-body');
+    if(rows.length === 0){
+      stEl.style.display = 'block';
+      stEl.textContent = disp.rows.length === 0 ? '暂无差异任务' : '当前筛选条件下无匹配任务';
+      tbEl.style.display = 'none';
+      setText('dp-count', '0 单');
+      clearChildren($('dp-pager'));
+      setText('dp-page-info', '');
+      return;
+    }
+    stEl.style.display = 'none';
+    tbEl.style.display = 'table';
+    if(disp.page > Math.ceil(rows.length / PAGE_SIZE)) disp.page = 1;
+    var start = (disp.page - 1) * PAGE_SIZE;
+    var slice = rows.slice(start, start + PAGE_SIZE);
+    clearChildren(body);
+    var frag = document.createDocumentFragment();
+    slice.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.className = 'clickable';
+      tr.setAttribute('data-rid', r._id);
+      if(r._id === disp.currentId) tr.className += ' act';
+      append(tr, [
+        (function(){ var c = mk('td','mono'); c.textContent = r['差异单号'] || '—'; return c; })(),
+        (function(){ var c = mk('td'); c.appendChild(mkTag(r['差异类型'] === '账实差异' ? 'tg-danger' : 'tg-blue', r['差异类型'])); return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['工厂'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['库存地点'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['纸机'] || '—'; return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['仓储类型'] || '—'; return c; })(),
+        (function(){
+          var c = mk('td');
+          c.appendChild(txt(r['物料名称'] || '—'));
+          c.appendChild(document.createElement('br'));
+          c.appendChild(mk('span','mono sub-line', r['物料'] || ''));
+          return c;
+        })(),
+        (function(){ var c = mk('td','mono'); c.textContent = r['来源批次'] || '—'; return c; })(),
+        (function(){ var c = mk('td','num-r mono'); c.textContent = fmtNum(r['SAP账面数量']) + ' / ' + fmtNum(r['AWMS实物数量']) + (r['MES实物数量'] == null ? ' / —' : ' / ' + fmtNum(r['MES实物数量'])); return c; })(),
+        (function(){
+          var c = mk('td','num-r');
+          c.appendChild(rcDiffTag(r['对账结果']));
+          c.appendChild(txt(' ' + fmtNum(r['差异数量'])));
+          return c;
+        })(),
+        (function(){ var c = mk('td'); c.appendChild(dispStatusTag(r['处理进度'])); return c; })(),
+        (function(){ var c = mk('td','dim'); c.textContent = r['责任人'] || '—'; return c; })()
+      ]);
+      frag.appendChild(tr);
+    });
+    body.appendChild(frag);
+    setText('dp-count', rows.length + ' / ' + disp.rows.length + ' 单');
+    renderPager('dp-pager', 'dp-page-info', rows.length, disp.page, function(p){ disp.page = p; renderDisp(); });
+  }
+  function dispKpi(){
+    db.aggregate({
+      databaseId: 'fDr6nYMlCqYXbYkIT5KBPy',
+      aggregates: [
+        { name: 'total', type: 'count' },
+        { name: 'wait', type: 'count', filter: { property: { property: '处理进度', select: { equals: '待处置' } } } },
+        { name: 'doing', type: 'count', filter: { property: { property: '处理进度', select: { equals: '处置中' } } } },
+        { name: 'review', type: 'count', filter: { property: { property: '处理进度', select: { equals: '待复核' } } } },
+        { name: 'closed', type: 'count', filter: { property: { property: '处理进度', select: { equals: '已闭环' } } } }
+      ]
+    }).then(function(rsp){
+      var m = {};
+      (rsp.results || []).forEach(function(it){ m[it.name] = it.value; });
+      var total = m.total || 0, closed = m.closed || 0;
+      setBind('dp-kpi-total', DB_DISP, total);
+      setBind('dp-kpi-open', DB_DISP, (m.wait || 0) + (m.doing || 0));
+      setBind('dp-kpi-review', DB_DISP, m.review || 0);
+      setBind('dp-kpi-closed', DB_DISP, closed);
+      setBind('dp-kpi-rate', DB_DISP, total ? Math.round(closed * 100 / total) + '%' : '—');
+    }).catch(function(err){ console.error('[database] 处置KPI失败:', err); });
+  }
+  function refreshDisp(){
+    return dispLoadAll().then(function(rows){
+      disp.rows = rows;
+      renderDisp();
+      if(disp.currentId) openDispDetail(disp.currentId);
+      dispKpi();
+      setText('disp-sync', fmtTime(nowIso()));
+    }).catch(function(err){
+      console.error('[database] 处置任务加载失败:', err);
+      $('dp-state').style.display = 'block';
+      $('dp-state').textContent = '数据加载失败，请刷新页面重试';
+    });
+  }
+
+  /* 处置详情面板 */
+  function fld(k, vNodes){
+    var d = mk('div', 'fld', null);
+    d.appendChild(mk('div', 'k', k));
+    var v = mk('div', 'v', null);
+    if(Array.isArray(vNodes)) vNodes.forEach(function(n){ v.appendChild(n); });
+    else v.appendChild(txt(vNodes));
+    d.appendChild(v);
+    return d;
+  }
+  function openDispDetail(rid){
+    var rec = null;
+    for(var i = 0; i < disp.rows.length; i++){
+      if(disp.rows[i]._id === rid){ rec = disp.rows[i]; break; }
+    }
+    if(!rec) return;
+    disp.currentId = rid;
+    var detail = $('dp-detail');
+    clearChildren(detail);
+    var st = rec['处理进度'] || '';
+
+    var head = mk('div', 'dp-head', null);
+    head.appendChild(mk('div', 'no', rec['差异单号'] || '—'));
+    var mt = mk('div', 'mt', null);
+    mt.appendChild(txt(rec['物料名称'] || ''));
+    mt.appendChild(txt(' '));
+    mt.appendChild(mk('span', 'mono', rec['物料'] || ''));
+    head.appendChild(mt);
+    detail.appendChild(head);
+
+    var flow = mk('div', 'dp-flow', null);
+    flow.appendChild(mk('div', null, '处理进度'));
+    var steps = mk('div', 'flow-steps', null);
+    var stepNames = ['待处置','处置中','待复核','已闭环'];
+    stepNames.forEach(function(s){
+      var cls = 'fs';
+      if(s === st) cls += ' on';
+      else if(stepNames.indexOf(s) < stepNames.indexOf(st)) cls += ' done';
+      steps.appendChild(mk('span', cls, s));
+    });
+    flow.appendChild(steps);
+    detail.appendChild(flow);
+
+    var bodyEl = mk('div', 'dp-body', null);
+    var judge = fld('差异判定', [
+      mkTag(rec['差异类型'] === '账实差异' ? 'tg-danger' : 'tg-blue', rec['差异类型']),
+      txt(' '),
+      mk('span', 'tag tg-gray', rec['异常归属'] || '—'),
+      txt(' '),
+      dispStatusTag(st)
+    ]);
+    judge.className = 'fld full';
+    bodyEl.appendChild(judge);
+    bodyEl.appendChild(fld('工厂', rec['工厂'] || '—'));
+    bodyEl.appendChild(fld('仓储类型', rec['仓储类型'] || '—'));
+    bodyEl.appendChild(fld('库存地点', rec['库存地点'] || '—'));
+    bodyEl.appendChild(fld('纸机', rec['纸机'] || '—'));
+    bodyEl.appendChild(fld('对账日期', fmtDate(rec['对账日期'])));
+    bodyEl.appendChild(fld('SAP 账面数量', fmtNum(rec['SAP账面数量'])));
+    bodyEl.appendChild(fld('AWMS 实物数量', fmtNum(rec['AWMS实物数量'])));
+    bodyEl.appendChild(fld('MES 实物数量', rec['MES实物数量'] == null ? '—' : fmtNum(rec['MES实物数量'])));
+    bodyEl.appendChild(fld('差异数量', [
+      rcDiffTag(rec['对账结果']),
+      txt(' ' + fmtNum(rec['差异数量']))
+    ]));
+    bodyEl.appendChild(fld('责任人', rec['责任人'] || '—'));
+    var dm = fld('处置方式', rec['处置方式'] || '—'); dm.className = 'fld full';
+    bodyEl.appendChild(dm);
+    var dn = fld('处置说明', rec['处置说明'] || '—'); dn.className = 'fld full';
+    bodyEl.appendChild(dn);
+    bodyEl.appendChild(fld('领单时间', fmtTime(rec['领单时间'])));
+    bodyEl.appendChild(fld('闭环时间', fmtTime(rec['闭环时间'])));
+    bodyEl.appendChild(fld('复核结论', rec['复核结论'] || '—'));
+    bodyEl.appendChild(fld('来源批次', rec['来源批次'] || '—'));
+    detail.appendChild(bodyEl);
+
+    var meta = SCHEMA[DB_DISP];
+    if(st === '待处置'){
+      var form = mk('div', 'dp-form show', null);
+      form.appendChild(mk('label', null, '领单人（原型演示，正式版走账号体系）'));
+      var ownerInput = document.createElement('input');
+      ownerInput.id = 'dpo-owner';
+      ownerInput.placeholder = '输入姓名';
+      form.appendChild(ownerInput);
+      var claimBtn = mk('button', 'btn primary', '领单并开始处置');
+      claimBtn.setAttribute('data-act', 'claim');
+      form.appendChild(claimBtn);
+      detail.appendChild(form);
+    } else if(st === '处置中'){
+      var dform = mk('div', 'dp-form', null);
+      dform.appendChild(mk('label', null, '处置方式'));
+      var methodSel = document.createElement('select');
+      methodSel.id = 'dpo-method';
+      methodSel.appendChild(mk('option', null, '请选择'));
+      ((meta && meta.options['处置方式']) || []).forEach(function(opt){
+        var o = mk('option', null, opt.text);
+        o.value = opt.id;
+        methodSel.appendChild(o);
+      });
+      dform.appendChild(methodSel);
+      dform.appendChild(mk('label', null, '处置说明'));
+      var noteTa = document.createElement('textarea');
+      noteTa.id = 'dpo-note';
+      noteTa.placeholder = '说明处置依据，如移动类型、凭证号、返仓单号等';
+      dform.appendChild(noteTa);
+      var subBtn = mk('button', 'btn primary', '提交处置结果（转待复核）');
+      subBtn.setAttribute('data-act', 'submit-dispose');
+      dform.appendChild(subBtn);
+      detail.appendChild(dform);
+      var acts = mk('div', 'dp-actions', null);
+      var showBtn = mk('button', 'btn primary', '填写处置结果');
+      showBtn.setAttribute('data-act', 'show-dispose');
+      acts.appendChild(showBtn);
+      detail.appendChild(acts);
+    } else if(st === '待复核'){
+      var acts2 = mk('div', 'dp-actions', null);
+      var okBtn = mk('button', 'btn primary', '复核通过 · 闭环');
+      okBtn.setAttribute('data-act', 'approve');
+      var rjBtn = mk('button', 'btn red', '退回整改');
+      rjBtn.setAttribute('data-act', 'reject');
+      append(acts2, [okBtn, rjBtn]);
+      detail.appendChild(acts2);
+    } else {
+      var acts4 = mk('div', 'dp-actions', null);
+      acts4.appendChild(mk('span', 'archived', '该单已归档，无待办动作'));
+      detail.appendChild(acts4);
+    }
+
+    qsa(detail, '[data-act]').forEach(function(btn){
+      btn.addEventListener('click', function(){ onDispAction(btn.getAttribute('data-act'), rec); });
+    });
+    renderDisp();
+  }
+
+  function selDispId(field, text){
+    var meta = SCHEMA[DB_DISP];
+    if(meta && meta.optId[field] && meta.optId[field][text]) return meta.optId[field][text];
+    return text;
+  }
+  function onDispAction(act, rec){
+    if(disp.acting) return;
+    if(act === 'show-dispose'){
+      var f = document.getElementById('dpo-method');
+      if(f && f.parentNode) f.parentNode.className = 'dp-form show';
+      return;
+    }
+    if(act === 'claim'){
+      var whoEl = document.getElementById('dpo-owner');
+      var who = whoEl ? whoEl.value.trim() : '';
+      if(!who){ toast('请输入领单人姓名', true); return; }
+      dispUpdate(rec._id, {
+        '处理进度': { select: selDispId('处理进度','处置中') },
+        '责任人': { text: who },
+        '领单时间': { date: nowIso() }
+      }, '已领单，进入处置中');
+      return;
+    }
+    if(act === 'submit-dispose'){
+      var methodSel = document.getElementById('dpo-method');
+      var methodId = methodSel ? methodSel.value : '';
+      var methodTxt = (methodSel && methodSel.selectedIndex >= 0) ? methodSel.options[methodSel.selectedIndex].textContent : '';
+      var noteTa = document.getElementById('dpo-note');
+      var note = noteTa ? noteTa.value.trim() : '';
+      if(!methodId){ toast('请选择处置方式', true); return; }
+      if(!note){ toast('请填写处置说明', true); return; }
+      dispUpdate(rec._id, {
+        '处理进度': { select: selDispId('处理进度','待复核') },
+        '处置方式': { select: methodId },
+        '处置说明': { text: note }
+      }, '处置结果已提交（' + methodTxt + '），等待复核');
+      return;
+    }
+    if(act === 'approve'){
+      dispUpdate(rec._id, {
+        '处理进度': { select: selDispId('处理进度','已闭环') },
+        '复核结论': { select: selDispId('复核结论','通过') },
+        '闭环时间': { date: nowIso() }
+      }, '复核通过，任务已闭环');
+      return;
+    }
+    if(act === 'reject'){
+      dispUpdate(rec._id, {
+        '处理进度': { select: selDispId('处理进度','处置中') },
+        '复核结论': { select: selDispId('复核结论','退回整改') }
+      }, '已退回，责任人需重新处置');
+      return;
+    }
+  }
+  function dispUpdate(rid, props, okMsg){
+    if(disp.acting) return;
+    disp.acting = true;
+    db.updateRecord({ databaseId: 'fDr6nYMlCqYXbYkIT5KBPy', recordId: rid, properties: props })
+      .then(function(){ toast(okMsg); refreshDisp(); })
+      .catch(function(err){
+        console.error('[database] 更新失败:', err);
+        toast('操作失败，请重试', true);
+      })
+      .then(function(){ disp.acting = false; });
+  }
+
+  /* 新增差异单 */
+  function calcNpDiff(){
+    var s = parseFloat($('np-sapq').value);
+    var a = parseFloat($('np-awmsq').value);
+    var m = parseFloat($('np-mesq').value);
+    var rangeV = $('np-range').value;
+    var isEdge = (rangeV === '线边库（3字头）');
+    var d = $('np-diff'), c = $('np-calc');
+    if(isNaN(s) || isNaN(a)){ d.value = ''; c.style.display = 'none'; return; }
+    var real = a + (isNaN(m) ? 0 : m);
+    var diff = isEdge ? Math.abs(s - real) : Math.abs(s - a);
+    d.value = fmtNum(diff);
+    c.style.display = 'block';
+    var formula = isEdge ? ('②' + fmtNum(s) + ' − ③' + fmtNum(a) + ' − ④' + fmtNum(isNaN(m) ? 0 : m)) : ('②' + fmtNum(s) + ' − ③' + fmtNum(a));
+    c.textContent = '差异数量 = ' + fmtNum(diff) + '（' + formula + '），状态：' + (s > real ? '有账无物' : (s < real ? '有物无账' : '无差异')) + (isEdge ? ' ｜ 线边段需填④MES' : ' ｜ 资材段④不适用');
+  }
+  function npSelText(id){
+    var el = $(id);
+    return (el && el.selectedIndex >= 0) ? el.options[el.selectedIndex].textContent : '';
+  }
+  function submitNp(){
+    var typeV = $('np-type').value, rangeV = $('np-range').value;
+    var co = $('np-company').value, wh = $('np-wh').value;
+    var plantV = $('np-plant').value, slV = $('np-sl').value;
+    var coTxt = npSelText('np-company'), whTxt = npSelText('np-wh');
+    var mcode = $('np-mcode').value.trim(), mname = $('np-mname').value.trim();
+    var sq = parseFloat($('np-sapq').value), aq = parseFloat($('np-awmsq').value);
+    var mq = parseFloat($('np-mesq').value), mqV = isNaN(mq) ? null : mq;
+    var rcDate = $('np-rcdate').value || nowIso().slice(0,10);
+    if(!typeV || !rangeV || !co || !wh || !plantV || !slV){ toast('请完整选择类型/异常归属/公司/工厂/仓储类型/库存地点', true); return; }
+    if(!mcode || !mname){ toast('请填写物料与名称', true); return; }
+    if(isNaN(sq) || isNaN(aq)){ toast('请填写账面与实物数量', true); return; }
+    var isEdge = (rangeV === '线边库（3字头）');
+    if(isEdge && mqV == null){ toast('线边段差异需填写 MES 实物数量', true); return; }
+    var diff = isEdge ? Math.abs(sq - (aq + (mqV || 0))) : Math.abs(sq - aq);
+    if(diff === 0){ toast('账实一致，无需建单', true); return; }
+    var realTotal = aq + (mqV || 0);
+    var props = {
+      '差异单号': { text: 'CY-' + nowIso().slice(0,10).replace(/-/g,'') + '-H' + String(Date.now()).slice(-3) },
+      '差异类型': { select: typeV },
+      '异常归属': { select: rangeV },
+      '公司': { select: co },
+      '工厂': { select: $('np-plant').value },
+      '仓储类型': { select: wh },
+      '库存地点': { select: $('np-sl').value },
+      '纸机': $('np-pm').value ? { select: $('np-pm').value } : undefined,
+      '物料': { text: mcode },
+      '物料名称': { text: mname },
+      'SAP账面数量': { number: sq },
+      'AWMS实物数量': { number: aq },
+      'MES实物数量': mqV == null ? undefined : { number: mqV },
+      '对账日期': { date: rcDate },
+      '差异数量': { number: diff },
+      '对账结果': { select: selDispId('对账结果', sq > realTotal ? '有账无物' : '有物无账') },
+      '处理进度': { select: selDispId('处理进度','待处置') },
+      '来源批次': { text: '手工补录' }
+    };
+    var btn = $('np-submit');
+    btn.disabled = true;
+    btn.textContent = '提交中…';
+    db.addRecord({ databaseId: 'fDr6nYMlCqYXbYkIT5KBPy', properties: props })
+      .then(function(){
+        toast('差异单已创建（' + coTxt + ' · ' + whTxt + '）');
+        $('dp-mask').className = 'mask';
+        clearNpCache();
+        refreshDisp();
+      })
+      .catch(function(err){
+        console.error('[database] 建单失败:', err);
+        toast('建单失败，请重试', true);
+      })
+      .then(function(){
+        btn.disabled = false;
+        btn.textContent = '提交差异单';
+      });
+  }
+
+  /* ═══════════ 视图四：模式二 · 过账在途豁免监控 ═══════════ */
+  /* 超时阈值（分钟）：拟 2h · v0.17 待定；临近超时 = 剩余 < 30min */
+  var EX_TIMEOUT_MIN = 120, EX_NEAR_MIN = 30;
+  function exFiltered(){
+    var kw = $('ex-kw').value.trim().toLowerCase();
+    var st = $('ex-f-status').value, sc = $('ex-f-scen').value;
+    var pl = $('ex-f-plant').value, sl = $('ex-f-sl').value, to = $('ex-f-timeout').value;
+    var pm = $('ex-f-pm').value;
+    return ex.rows.filter(function(r){
+      if(st && r['豁免状态'] !== st) return false;
+      if(sc && r['场景码'] !== sc) return false;
+      if(pl && r['工厂'] !== pl) return false;
+      if(sl && r['库存地点'] !== sl) return false;
+      if(pm && r['纸机'] !== pm) return false;
+      if(to && exTimeoutOf(r) !== to) return false;
+      if(kw){
+        var hay = ((r['监控单号'] || '') + ' ' + (r['物料'] || '') + ' ' + (r['物料名称'] || '') + ' ' + (r['批次'] || '')).toLowerCase();
+        if(hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+  }
+  /* 实时在途分钟数：未回 → NOW − T0 持续累计；已回 → 记录值（T1 − T0） */
+  function exMinOf(r){
+    if(r['I7回传状态'] !== '未回'){
+      return (r['在途分钟数'] == null) ? null : Number(r['在途分钟数']);
+    }
+    var t0 = r['I6发出时点'] ? new Date(r['I6发出时点']) : null;
+    if(!t0 || isNaN(t0.getTime())) return (r['在途分钟数'] == null) ? null : Number(r['在途分钟数']);
+    return Math.max(0, Math.floor((Date.now() - t0.getTime()) / 60000));
+  }
+  /* ⑥ 超时监控实时判定：豁免中才计时；闭合/失败行不适用 */
+  function exTimeoutOf(r){
+    if(r['豁免状态'] !== '豁免中') return '—';
+    var m = exMinOf(r);
+    if(m == null) return '正常窗口';
+    if(m > EX_TIMEOUT_MIN) return '已超时';
+    if(m >= EX_TIMEOUT_MIN - EX_NEAR_MIN) return '临近超时';
+    return '正常窗口';
+  }
+  function fmtMin(m){
+    if(m == null) return '—';
+    if(m < 60) return m + ' min';
+    return Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60) + 'm' : '');
+  }
+  function exScenTag(s){
+    var code = (s || '').charAt(0);
+    var cls = {'a':'tg-danger','b':'tg-blue','c':'tg-wait','d':'tg-ok','e':'tg-teal'}[code] || 'tg-gray';
+    return mkTag(cls, s || '—');
+  }
+  function exStatusTag(s){
+    var cls = {'豁免中':'tg-blue','双完成闭合':'tg-ok','失败转差异':'tg-danger'}[s] || 'tg-gray';
+    return mkTag(cls, s || '—');
+  }
+  function exTimeoutTag(s){
+    var cls = {'正常窗口':'tg-ok','临近超时':'tg-wait','已超时':'tg-danger'}[s] || 'tg-gray';
+    return mkTag(cls, s || '—');
+  }
+  function renderEx(){
+    var rows = exFiltered();
+    var stEl = $('ex-state'), tbEl = $('ex-table'), body = $('ex-body');
+    if(rows.length === 0){
+      stEl.style.display = 'block';
+      stEl.textContent = ex.rows.length === 0 ? '暂无在途监控数据' : '当前筛选条件下无匹配单据';
+      tbEl.style.display = 'none';
+      setText('ex-count', '0 条');
+      clearChildren($('ex-pager'));
+      setText('ex-page-info', '');
+      return;
+    }
+    stEl.style.display = 'none';
+    tbEl.style.display = 'table';
+    if(ex.page > Math.ceil(rows.length / PAGE_SIZE)) ex.page = 1;
+    var start = (ex.page - 1) * PAGE_SIZE;
+    var slice = rows.slice(start, start + PAGE_SIZE);
+    clearChildren(body);
+    var frag = document.createDocumentFragment();
+    slice.forEach(function(r){
+      var timeout = exTimeoutOf(r);
+      var min = exMinOf(r);
+      var late = timeout === '已超时';
+      var tr = document.createElement('tr');
+      append(tr, [
+        /* ① 监控维度 */
+        (function(){
+          var c = mk('td');
+          c.appendChild(txt(r['物料名称'] || '—'));
+          c.appendChild(document.createElement('br'));
+          c.appendChild(mk('span','mono sub-line', (r['工厂'] || '—') + ' · ' + (r['库存地点'] || '—') + ' · ' + (r['纸机'] || '—') + ' · ' + (r['批次'] || '—')));
+          return c;
+        })(),
+        /* ② I6 过账触发 */
+        (function(){
+          var c = mk('td');
+          c.appendChild(exScenTag(r['场景码']));
+          c.appendChild(txt(' ' + (r['移动类型'] || '—') + ' · ' + fmtNum(r['过账数量']) + (r['单位'] || '')));
+          c.appendChild(mk('span','sub-line', fmtTime(r['I6发出时点']) + ' 发出（T0）'));
+          return c;
+        })(),
+        /* ③ I7 过账应答 */
+        (function(){
+          var c = mk('td');
+          if(r['I7回传状态'] === '未回'){
+            c.appendChild(mk('span','sub', '未回'));
+          }else{
+            var cls = (r['I7回传状态'] === '已过账') ? 'tg-ok' : 'tg-danger';
+            c.appendChild(mkTag(cls, r['I7回传状态']));
+            c.appendChild(mk('span','sub-line', fmtTime(r['I7回传时点']) + ' 回（T1）' + (r['过账凭证号'] ? ' · 凭证 ' + r['过账凭证号'] : '')));
+          }
+          return c;
+        })(),
+        /* ④ 在途时长 */
+        (function(){
+          var c = mk('td','num-r mono');
+          c.textContent = fmtMin(min);
+          if(r['I7回传状态'] === '未回') c.appendChild(mk('span','sub-line', '累计中'));
+          else c.appendChild(mk('span','sub-line', '已止表'));
+          return c;
+        })(),
+        /* ⑤ 豁免状态 */
+        (function(){ var c = mk('td'); c.appendChild(exStatusTag(r['豁免状态'])); return c; })(),
+        /* ⑥ 超时监控 */
+        (function(){
+          var c = mk('td');
+          if(r['豁免状态'] === '豁免中'){
+            c.appendChild(exTimeoutTag(timeout));
+            if(late){
+              c.appendChild(mk('span','sub-line', '已超时 ' + fmtMin(Math.max(0, (min == null ? 0 : min) - EX_TIMEOUT_MIN)) + ' · 告警升级'));
+            }else if(timeout === '临近超时'){
+              c.appendChild(mk('span','sub-line', '剩 ' + fmtMin(Math.max(0, EX_TIMEOUT_MIN - (min == null ? 0 : min))) + ' · 预警'));
+            }else{
+              c.appendChild(mk('span','sub-line', '剩 ' + fmtMin(Math.max(0, EX_TIMEOUT_MIN - (min == null ? 0 : min)))));
+            }
+          }else{
+            c.appendChild(txt('—（不适用）'));
+          }
+          return c;
+        })(),
+        /* 差异处置 */
+        (function(){
+          var c = mk('td','dim');
+          if(r['豁免状态'] === '失败转差异'){
+            c.appendChild(txt((r['责任人'] || '—') + ' · ' + (r['处置说明'] || '—')));
+            if(r['失败原因']) c.appendChild(mk('span','sub-line', '原因：' + r['失败原因']));
+          }else if(late){
+            c.appendChild(txt((r['责任人'] || '—') + ' · ' + (r['处置说明'] || '跟催 SAP 过账')));
+          }else if(r['责任人']){
+            c.appendChild(txt(r['责任人']));
+          }else{
+            c.appendChild(txt('—（正常窗口）'));
+          }
+          return c;
+        })()
+      ]);
+      frag.appendChild(tr);
+    });
+    body.appendChild(frag);
+    setText('ex-count', rows.length + ' / ' + ex.rows.length + ' 条');
+    renderPager('ex-pager', 'ex-page-info', rows.length, ex.page, function(p){ ex.page = p; renderEx(); });
+  }
+  function exKpi(){
+    var total = 0, ok = 0, near = 0, late = 0, closed = 0, fail = 0;
+    ex.rows.forEach(function(r){
+      var st = r['豁免状态'];
+      if(st === '豁免中'){
+        total++;
+        var t = exTimeoutOf(r);
+        if(t === '已超时'){ late++; }
+        else if(t === '临近超时'){ near++; }
+        else{ ok++; }
+      }else if(st === '双完成闭合'){ closed++; }
+      else if(st === '失败转差异'){ fail++; }
+    });
+    setBind('ex-kpi-total', DB_EX, total);
+    setBind('ex-kpi-ok', DB_EX, ok);
+    setBind('ex-kpi-near', DB_EX, near);
+    setBind('ex-kpi-late', DB_EX, late);
+    setBind('ex-kpi-closed', DB_EX, closed);
+    setBind('ex-kpi-fail', DB_EX, fail);
+  }
+  function refreshEx(){
+    return exLoadAll().then(function(rows){
+      ex.rows = rows;
+      renderEx();
+      exKpi();
+      setText('ex-sync', fmtTime(nowIso()));
+    }).catch(function(err){
+      console.error('[database] 豁免数据加载失败:', err);
+      $('ex-state').style.display = 'block';
+      $('ex-state').textContent = '数据加载失败，请刷新页面重试';
+    });
+  }
+  /* 在途计时每分钟自刷新（豁免中行持续累计） */
+  var exTicker = null;
+  function startExTicker(){
+    if(exTicker) return;
+    exTicker = setInterval(function(){
+      if(ex.rows.length){ renderEx(); exKpi(); }
+    }, 60000);
+  }
+
+  /* 新增差异单表单缓存 */
+  var NP_FIELDS = ['np-type','np-range','np-company','np-wh','np-plant','np-sl','np-mcode','np-mname','np-sapq','np-awmsq','np-mesq','np-rcdate'];
+  var npTimer = null;
+  function saveNpCache(){
+    try{
+      var data = {};
+      NP_FIELDS.forEach(function(id){ data[id] = $(id).value; });
+      localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  function restoreNpCache(){
+    try{
+      var raw = localStorage.getItem(CACHE_KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      NP_FIELDS.forEach(function(id){ if(data[id] != null) $(id).value = data[id]; });
+      calcNpDiff();
+    }catch(e){}
+  }
+  function clearNpCache(){ try{ localStorage.removeItem(CACHE_KEY); }catch(e){} }
+  function queueNpCache(){
+    if(npTimer) clearTimeout(npTimer);
+    npTimer = setTimeout(saveNpCache, 300);
+  }
+
+  /* ════ 事件绑定 ════ */
+  function bind(){
+    qsa(document, '.nav-item').forEach(function(n){
+      n.addEventListener('click', function(){ switchView(n.getAttribute('data-view')); });
+    });
+    /* 库存 */
+    $('inv-kw').addEventListener('input', function(){ inv.page = 1; renderInv(); });
+    $('inv-f-plant').addEventListener('change', function(){ inv.page = 1; renderInv(); });
+    $('inv-f-mat').addEventListener('change', function(){ inv.page = 1; renderInv(); });
+    $('inv-f-sl').addEventListener('change', function(){ inv.page = 1; renderInv(); });
+    $('inv-f-wh').addEventListener('change', function(){ inv.page = 1; renderInv(); });
+    $('inv-f-rc').addEventListener('change', function(){ inv.page = 1; renderInv(); });
+    $('inv-export').addEventListener('click', exportInvCsv);
+    /* 对账 */
+    function rcResetPages(){ rc.page = 1; rc.pageM = 1; rc.pageE = 1; }
+    $('rc-kw').addEventListener('input', function(){ rcResetPages(); renderRc(); });
+    $('rc-f-status').addEventListener('change', function(){ rcResetPages(); renderRc(); });
+    $('rc-archived').addEventListener('change', function(){
+      rc.showArchived = this.checked;
+      $('rc-arch-range').style.display = this.checked ? '' : 'none';
+      rcResetPages(); renderRc();
+    });
+    $('rc-arch-range').addEventListener('change', function(){ rcResetPages(); renderRc(); });
+    $('rc-f-plant').addEventListener('change', function(){ rcResetPages(); renderRc(); });
+    $('rc-f-sl').addEventListener('change', function(){ rcResetPages(); renderRc(); });
+    $('rc-f-wh').addEventListener('change', function(){ rcResetPages(); renderRc(); });
+    $('rc-body').addEventListener('click', rcBodyClick);
+    function rcBodyClick(e){
+      var node = e.target;
+      while(node && node !== this && node.tagName !== 'TR') node = node.parentNode;
+      if(node && node !== this && node.getAttribute && node.getAttribute('data-rid')){
+        rcRowClick(node.getAttribute('data-rid'));
+      }
+    }
+    $('rc-m-body').addEventListener('click', rcBodyClick);
+    $('rc-e-body').addEventListener('click', rcBodyClick);
+    /* 处置 */
+    $('dp-f-status').addEventListener('change', function(){ disp.page = 1; renderDisp(); });
+    $('dp-f-plant').addEventListener('change', function(){ disp.page = 1; renderDisp(); });
+    $('dp-f-sl').addEventListener('change', function(){ disp.page = 1; renderDisp(); });
+    $('dp-f-company').addEventListener('change', function(){ disp.page = 1; renderDisp(); });
+    $('dp-f-range').addEventListener('change', function(){ disp.page = 1; renderDisp(); });
+    $('dp-kw').addEventListener('input', function(){ disp.page = 1; renderDisp(); });
+    $('dp-body').addEventListener('click', function(e){
+      var node = e.target;
+      while(node && node !== this && node.tagName !== 'TR') node = node.parentNode;
+      if(node && node !== this && node.getAttribute && node.getAttribute('data-rid')){
+        openDispDetail(node.getAttribute('data-rid'));
+      }
+    });
+    $('dp-new').addEventListener('click', function(){
+      $('dp-mask').className = 'mask show';
+      restoreNpCache();
+    });
+    $('np-cancel').addEventListener('click', function(){ $('dp-mask').className = 'mask'; });
+    $('dp-mask').addEventListener('click', function(e){ if(e.target === this) $('dp-mask').className = 'mask'; });
+    $('np-submit').addEventListener('click', submitNp);
+    $('np-sapq').addEventListener('input', calcNpDiff);
+    $('np-awmsq').addEventListener('input', calcNpDiff);
+    $('np-mesq').addEventListener('input', calcNpDiff);
+    $('np-range').addEventListener('change', calcNpDiff);
+    /* 豁免（模式二） */
+    $('ex-kw').addEventListener('input', function(){ ex.page = 1; renderEx(); });
+    $('ex-f-status').addEventListener('change', function(){ ex.page = 1; renderEx(); });
+    $('ex-f-scen').addEventListener('change', function(){ ex.page = 1; renderEx(); });
+    $('ex-f-plant').addEventListener('change', function(){ ex.page = 1; renderEx(); });
+    $('ex-f-sl').addEventListener('change', function(){ ex.page = 1; renderEx(); });
+    $('ex-f-timeout').addEventListener('change', function(){ ex.page = 1; renderEx(); });
+    startExTicker();
+    NP_FIELDS.forEach(function(id){
+      $(id).addEventListener('change', queueNpCache);
+      $(id).addEventListener('input', queueNpCache);
+    });
+    /* 数据变更自动刷新（分表局部刷新） */
+    if(db && typeof db.onUpdated === 'function'){
+      db.onUpdated(function(payload){
+        var ids = (payload && payload.databaseIds) || [];
+        if(!ids.length) return;
+        if(refreshTimer) clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(function(){
+          if(ids.indexOf(DB_INV) !== -1) refreshInv();
+          if(ids.indexOf(DB_RC2) !== -1) refreshInv();
+          if(ids.indexOf(DB_RECON) !== -1) refreshRc();
+          if(ids.indexOf(DB_DISP) !== -1) refreshDisp();
+          if(ids.indexOf(DB_EX) !== -1) refreshEx();
+        }, 300);
+      });
+    }
+  }
+
+  /* ════ 启动 ════ */
+  function init(){
+    if(!db){
+      ['inv-state','rc-state','dp-state','ex-state'].forEach(function(id){
+        var el = $(id);
+        if(el){ el.style.display = 'block'; el.textContent = '静态预览模式：数据服务不可用，仅展示界面框架'; }
+      });
+      return;
+    }
+    bind();
+    Promise.all([
+      loadSchemaInv(),
+      loadSchemaRecon(),
+      loadSchemaDisp(),
+      loadSchemaRc2(),
+      loadSchemaEx()
+    ]).then(function(){
+      renderAllSelects();
+      refreshInv();
+      refreshRc();
+      refreshDisp();
+      refreshEx();
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  }else{
+    init();
+  }
+})();
+</script>
+</body>
+</html>
