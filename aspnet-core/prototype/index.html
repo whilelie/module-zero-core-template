@@ -6,6 +6,7 @@
   <title>领用配送页面原型</title>
   <link rel="icon" href="./app-icon.ico?v=20260717-app-icon" type="image/x-icon">
   <link rel="stylesheet" href="./styles.css?v=20260916-pick-list-meta-rows">
+  <link rel="stylesheet" href="./return-stock.css?v=20261030-v7">
 </head>
 <body>
   <header class="app-topbar">
@@ -38,6 +39,7 @@
           </div>
         </section>
 
+
         <section class="nav-tree-group" aria-labelledby="master-data-nav-title">
           <h2 class="nav-tree-group-title" id="master-data-nav-title">主数据配置</h2>
           <div class="nav-tree-items">
@@ -62,6 +64,18 @@
           <div class="nav-tree-items">
             <button class="nav-item" data-page="material-master">物料主数据查询</button>
             <button class="nav-item" data-page="available-stock">可用库存查询</button>
+          </div>
+        </section>
+
+        <div class="nav-tree-title rs-nav-title">厂内缴库</div>
+
+        <section class="nav-tree-group" aria-labelledby="return-stock-nav-title">
+          <h2 class="nav-tree-group-title" id="return-stock-nav-title">业务流程</h2>
+          <div class="nav-tree-items">
+            <button class="nav-item" data-page="return-demand">缴库需求</button>
+            <button class="nav-item" data-page="return-binding">缴库单与任务生成</button>
+            <button class="nav-item" data-page="return-task-management">缴库任务管理</button>
+            <button class="nav-item" data-page="return-post-management">缴库过账管理</button>
           </div>
         </section>
       </nav>
@@ -1675,6 +1689,266 @@
           </div>
         </section>
       </section>
+
+      <!-- ================= 厂内缴库（TASK 缴库原型，参照领用配送的逆向流程）================= -->
+      <section class="page-panel" id="return-demand">
+        <section class="panel">
+          <div class="query-grid rs-query">
+            <label>退缴料申请单号<input placeholder="如 2000006832"></label>
+            <label>退缴料方式<select><option>请选择</option><option>A 按现场库库存领料</option><option>B 按领料申请退料</option><option>C 手工维护退缴料项目</option><option>D 备件线边库退料（辊辘平台）</option><option>E 生产订单入库</option><option>F 备件线边库退料</option></select></label>
+            <label>物料<input placeholder="物料号/描述"></label>
+            <div class="query-actions">
+              <button class="btn primary">查询</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="rs-head-note">缴库需求由 SAP 同步（OA 审批通过、接收库存地点属资材库）；退料库存地点、接收库存地点均取自 SAP，WCT 不可修改。一个需求整行安排、<b>不拆分</b>，安排后移出本列表，到「缴库单与任务生成」查看。</div>
+            <div class="top-actions">
+              <button class="btn primary" type="button" data-rs-open-arrange="batch">安排缴库</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="sticky-action-table">
+              <thead>
+                <tr>
+                  <th class="select-col"><input type="checkbox" data-rs-select-all="return-demand" aria-label="全选缴库需求"></th>
+                  <th>工厂</th><th>退缴料方式</th><th>退缴料申请单号</th><th>行项目</th><th>申请日期</th><th>申请部门</th><th>申请人</th><th>移动类型</th><th>参照单据</th>
+                  <th>物料</th><th>描述</th><th>退缴料数量</th><th>基本单位</th><th>批次</th><th>退货件/箱数</th><th>退料库存地点</th><th>接收库存地点</th><th>退料原因</th><th>退料原因类型</th><th>堪用程度</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-rs-line>
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-demand" aria-label="选择 2000006855/1"></td>
+                  <td>2200</td><td><span class="badge blue">A 按现场库库存领料</span></td><td>2000006855</td><td>1</td><td>2026.10.29</td><td>PM1 造纸一课</td><td>64000912</td><td>963</td><td>-</td>
+                  <td>1000000023</td><td>聚合氯化铝PAC AL2O3含量≥10% 工业级</td><td>200</td><td>KG</td><td>B20261002</td><td>8 袋</td><td>3108（PM1现场库）</td><td>1101</td><td>多领</td><td>-</td><td>-</td>
+                  <td><button class="link-btn" data-rs-open-arrange>安排缴库</button></td>
+                </tr>
+                <tr data-rs-line>
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-demand" checked aria-label="选择 2000006840/1"></td>
+                  <td>2200</td><td><span class="badge blue">B 按领料申请退料</span></td><td>2000006840</td><td>1</td><td>2026.10.28</td><td>PM1 造纸一课</td><td>64000912</td><td>262（原领料 261 反向）</td><td>领料申请单 1000000002/1</td>
+                  <td>1000000067</td><td>阴离子聚丙烯酰胺（工业用）</td><td>500</td><td>KG</td><td>B20261020</td><td>20 袋</td><td>3108（PM1现场库）</td><td>1101<div class="rs-sub">SAP 为空，按规则带出</div></td><td>生产剩余</td><td>-</td><td>-</td>
+                  <td><button class="link-btn" data-rs-open-arrange>安排缴库</button></td>
+                </tr>
+                <tr data-rs-line>
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-demand" checked aria-label="选择 2000006832/1"></td>
+                  <td>2200</td><td><span class="badge blue">C 手工维护退缴料项目</span></td><td>2000006832</td><td>1</td><td>2026.10.27</td><td>物流部资材处</td><td>64000890</td><td>511</td><td>-</td>
+                  <td>1400047886</td><td>栈板上盖 L970*W870</td><td>10</td><td>EA</td><td>0000031162</td><td>-</td><td>-</td><td>1101</td><td>料没有用完</td><td>-</td><td>-</td>
+                  <td><button class="link-btn" data-rs-open-arrange>安排缴库</button></td>
+                </tr>
+                <tr data-rs-line>
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-demand" aria-label="选择 2000006856/1"></td>
+                  <td>2200</td><td><span class="badge blue">D 备件线边库退料（辊辘平台）</span></td><td>2000006856</td><td>1</td><td>2026.10.29</td><td>工务 备件课</td><td>64000956</td><td>Y12</td><td>设备号 10003455</td>
+                  <td>3200014533</td><td>导辊轴承 6318</td><td>2</td><td>EA</td><td>-</td><td>2 箱</td><td>2105（辊辘线边库）</td><td>1103</td><td>换下待修</td><td>待修复</td><td>可修复</td>
+                  <td><button class="link-btn" data-rs-open-arrange>安排缴库</button></td>
+                </tr>
+                <tr data-rs-line>
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-demand" aria-label="选择 2000006845/1"></td>
+                  <td>2200</td><td><span class="badge blue">E 生产订单入库</span></td><td>2000006845</td><td>1</td><td>2026.10.28</td><td>PM2 制浆课</td><td>64000933</td><td>101</td><td>生产订单 000001000123</td>
+                  <td>30000102</td><td>短纤化学浆(LBKP) LPPI 正品</td><td>3.2</td><td>TO</td><td>-</td><td>4 包</td><td>3205（PM2打包间）</td><td>1102</td><td>订单产出入库</td><td>-</td><td>-</td>
+                  <td><button class="link-btn" data-rs-open-arrange>安排缴库</button></td>
+                </tr>
+                <tr data-rs-line>
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-demand" aria-label="选择 2000006858/1"></td>
+                  <td>2200</td><td><span class="badge blue">F 备件线边库退料</span></td><td>2000006858</td><td>1</td><td>2026.10.30</td><td>工务 电仪课</td><td>64000971</td><td>Y12</td><td>-</td>
+                  <td>3300008812</td><td>变频器 ACS880-01-045A-3</td><td>1</td><td>EA</td><td>-</td><td>1 箱</td><td>2110（工务备件线边库）</td><td>1103</td><td>备用未使用</td><td>闲置</td><td>堪用</td>
+                  <td><button class="link-btn" data-rs-open-arrange>安排缴库</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-bar">
+            <div class="pagination-summary" data-rs-summary="return-demand">共 6 条，每页 10 条</div>
+            <div class="pagination-actions"><button class="page-btn" disabled>上一页</button><button class="page-btn active">1</button><button class="page-btn">下一页</button></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-panel" id="return-binding">
+        <section class="panel">
+          <div class="query-grid rs-query">
+            <label>单据号<input placeholder="缴库单号/退缴料申请单号"></label>
+            <label>区域<select><option>请选择</option><option selected>宁波亚浆PM1区域</option><option>宁波亚浆PM2区域</option></select></label>
+            <label>收货库存地点<input value="1101"></label>
+            <label>任务生成状态<select><option>请选择</option><option>未生成任务</option><option>已生成任务</option></select></label>
+            <div class="query-actions">
+              <button class="btn primary">查询</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="rs-head-note">资材按区域、存储包装方式、叉车/短驳车类型勾选缴库单合并生成任务（同工厂 + 同区域 + 同退料库存地点 + 同收货库存地点）；生成后自动派工（卸货叉车司机，需短驳时加派短驳司机）。</div>
+            <div class="top-actions">
+              <button class="btn primary" type="button" data-rs-generate-task>生成任务</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="sticky-action-table">
+              <thead>
+                <tr>
+                  <th class="select-col"><input type="checkbox" data-rs-select-all="return-binding" aria-label="全选缴库单"></th>
+                  <th>工厂</th><th>缴库单号</th><th>退缴料申请单号</th><th>行项目</th><th>退缴料方式</th><th>区域</th><th>申请部门</th>
+                  <th>物料</th><th>描述</th><th>缴库数量</th><th>基本单位</th><th>退料库存地点</th><th>收货库存地点</th><th>仓库号</th>
+                  <th>存储包装方式</th><th>叉车类型</th><th>叉车载重限制</th><th>需短驳</th><th>短驳车类型</th><th>短驳载重限制</th><th>计划缴库日期</th><th>计划时段</th><th>任务单号</th><th>任务生成状态</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-rs-order data-region="宁波亚浆PM1区域" data-werks="2200" data-from="3108" data-lgort="1101">
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-binding" checked aria-label="选择 JKD-20261029-001"></td>
+                  <td>2200</td><td>JKD-20261029-001</td><td>2000006855</td><td>1</td><td>A 按现场库库存</td><td>宁波亚浆PM1区域</td><td>PM1 造纸一课</td>
+                  <td>1000000023</td><td>聚合氯化铝PAC AL2O3含量≥10% 工业级</td><td>200</td><td>KG</td><td>3108（PM1现场库）</td><td>1101</td><td>104</td><td>袋装/托盘</td>
+                  <td><span class="badge cyan">平叉</span></td><td>3T</td><td><span class="badge blue">是</span></td><td><span class="badge blue">平板车</span></td><td>10T</td><td>2026.10.29</td><td>上午</td><td>-</td><td><span class="badge amber">未生成任务</span></td>
+                  <td><button class="link-btn danger" data-toast="缴库单已撤销，缴库需求恢复为「未安排」">撤销</button></td>
+                </tr>
+                <tr data-rs-order data-region="宁波亚浆PM1区域" data-werks="2200" data-from="3108" data-lgort="1101">
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-binding" checked aria-label="选择 JKD-20261029-002"></td>
+                  <td>2200</td><td>JKD-20261029-002</td><td>2000006840</td><td>1</td><td>B 按领料申请退料</td><td>宁波亚浆PM1区域</td><td>PM1 造纸一课</td>
+                  <td>1000000067</td><td>阴离子聚丙烯酰胺（工业用）</td><td>500</td><td>KG</td><td>3108（PM1现场库）</td><td>1101</td><td>104</td><td>袋装/托盘</td>
+                  <td><span class="badge cyan">平叉</span></td><td>3T</td><td><span class="badge blue">是</span></td><td><span class="badge blue">平板车</span></td><td>10T</td><td>2026.10.29</td><td>上午</td><td>-</td><td><span class="badge amber">未生成任务</span></td>
+                  <td><button class="link-btn danger" data-toast="缴库单已撤销，缴库需求恢复为「未安排」">撤销</button></td>
+                </tr>
+                <tr data-rs-order data-region="宁波亚浆PM2区域" data-werks="2200" data-from="3205" data-lgort="1102">
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-binding" aria-label="选择 JKD-20261029-003"></td>
+                  <td>2200</td><td>JKD-20261029-003</td><td>2000006845</td><td>1</td><td>E 生产订单入库</td><td>宁波亚浆PM2区域</td><td>PM2 制浆课</td>
+                  <td>30000102</td><td>短纤化学浆(LBKP) LPPI 正品</td><td>3.2</td><td>TO</td><td>3205（PM2打包间）</td><td>1102</td><td>104</td><td>浆包</td>
+                  <td><span class="badge blue">抱叉</span></td><td>5T</td><td><span class="badge blue">是</span></td><td><span class="badge green">自卸车</span></td><td>15T</td><td>2026.10.29</td><td>下午</td><td>-</td><td><span class="badge amber">未生成任务</span></td>
+                  <td><button class="link-btn danger" data-toast="缴库单已撤销，缴库需求恢复为「未安排」">撤销</button></td>
+                </tr>
+                <tr>
+                  <td class="select-col"></td>
+                  <td>2200</td><td>JKD-20261028-004</td><td>2000006851</td><td>1</td><td>D 备件线边库退料（辊辘平台）</td><td>宁波亚浆PM1区域</td><td>工务 备件课</td>
+                  <td>3200014520</td><td>导辊轴承 6316</td><td>4</td><td>EA</td><td>2105（辊辘线边库）</td><td>1103</td><td>104</td><td>箱装</td>
+                  <td><span class="badge cyan">平叉</span></td><td>3T</td><td>否</td><td>-</td><td>-</td><td>2026.10.28</td><td>下午</td><td>JKRW-20261028-002</td><td><span class="badge green">已生成任务</span></td><td>-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-bar">
+            <div class="pagination-summary" data-rs-summary="return-binding">共 4 条，每页 10 条</div>
+            <div class="pagination-actions"><button class="page-btn" disabled>上一页</button><button class="page-btn active">1</button><button class="page-btn">下一页</button></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-panel" id="return-task-management">
+        <section class="panel">
+          <div class="query-grid rs-query">
+            <label>单据号<input placeholder="任务单号/缴库单号/申请单号"></label>
+            <label>任务状态<select><option>请选择</option><option>待派工</option><option>已派工</option><option>执行中</option><option>待点收</option><option>已完成</option><option>已取消</option></select></label>
+            <label>当前环节<select><option>请选择</option><option>缴库部门送达</option><option>装车点交</option><option>短驳运输</option><option>卸货（叉车）</option><option>资材点收</option></select></label>
+            <label>过账状态<select><option>请选择</option><option>待过账</option><option>成功</option><option>失败</option></select></label>
+            <div class="query-actions">
+              <button class="btn primary">查询</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="rs-head-note">无短驳：缴库部门自行送达 → 卸货叉车卸货录影 → 资材点收；需短驳：缴库部门装车并与短驳司机点交 → 短驳运输 → 卸货叉车卸货录影 → 资材点收。</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>工厂代码</th><th>任务单号</th><th>区域</th><th>任务状态</th><th>当前环节</th><th>过账状态</th><th>缴库单数</th><th>物料项数</th><th>退料库存地点</th><th>收货库存地点</th><th>需短驳</th><th>短驳车类型</th><th>短驳司机</th><th>叉车类型</th><th>卸货叉车司机</th><th>当前设备号</th><th>卸货录影</th><th>创建时间</th><th>派工时间</th><th>开始时间</th><th>结束时间</th><th>备注</th><th>操作</th></tr>
+              </thead>
+              <tbody>
+                <!-- 场景一：无短驳（缴库部门自行送达，只派卸货叉车） -->
+                <tr><td>2200</td><td>JKRW-20261029-001</td><td>宁波亚浆PM1区域</td><td><span class="badge amber">待派工</span></td><td>-</td><td><span class="badge amber">待过账</span></td><td>1</td><td>1</td><td>2105</td><td>1103</td><td>否</td><td>-</td><td>-</td><td><span class="badge cyan">平叉</span></td><td></td><td></td><td>-</td><td>2026.10.29 08:10</td><td></td><td></td><td></td><td>自动派工未命中：当前时段无值班叉车司机</td>
+                  <td><button class="link-btn" data-rs-open-assign data-action="派工">派工</button><button class="link-btn" data-open-task-cancel>取消</button><button class="link-btn" data-rs-open-detail>任务详情</button></td></tr>
+                <tr><td>2200</td><td>JKRW-20261028-002</td><td>宁波亚浆PM1区域</td><td><span class="badge cyan">执行中</span></td><td><span class="badge blue">卸货（叉车）</span></td><td><span class="badge amber">待过账</span></td><td>1</td><td>1</td><td>2105</td><td>1103</td><td>否</td><td>-</td><td>-</td><td><span class="badge cyan">平叉</span></td><td>王五</td><td>5110100022018A9</td><td><span class="badge gray">未上传</span></td><td>2026.10.28 14:00</td><td>2026.10.28 14:02</td><td>2026.10.28 14:20</td><td></td><td>工务已送达缴库点，卸货中</td>
+                  <td><button class="link-btn" data-open-task-device>变更设备</button><button class="link-btn" data-rs-open-unload>结束任务（卸货）</button><button class="link-btn" data-rs-open-detail>任务详情</button></td></tr>
+                <!-- 场景二：缴库部门装车点交 → 短驳运输 → 卸货叉车 → 资材点收 -->
+                <tr data-need-shuttle="1"><td>2200</td><td>JKRW-20261029-003</td><td>宁波亚浆PM1区域</td><td><span class="badge blue">已派工</span></td><td><span class="badge blue">装车点交</span></td><td><span class="badge amber">待过账</span></td><td>2</td><td>2</td><td>3108</td><td>1101</td><td><span class="badge blue">是</span></td><td><span class="badge blue">平板车</span></td><td>赵六</td><td><span class="badge cyan">平叉</span></td><td>李四</td><td></td><td>-</td><td>2026.10.29 08:30</td><td>2026.10.29 08:31</td><td></td><td></td><td>短驳司机、卸货叉车均已自动派工</td>
+                  <td><button class="link-btn" data-rs-open-assign data-action="改派">改派</button><button class="link-btn" data-open-task-start>开始任务（短驳）</button><button class="link-btn" data-rs-open-detail>任务详情</button></td></tr>
+                <tr data-need-shuttle="1"><td>2200</td><td>JKRW-20261029-004</td><td>宁波亚浆PM1区域</td><td><span class="badge cyan">执行中</span></td><td><span class="badge blue">装车点交</span></td><td><span class="badge amber">待过账</span></td><td>1</td><td>1</td><td>3108</td><td>1101</td><td><span class="badge blue">是</span></td><td><span class="badge blue">平板车</span></td><td>赵六</td><td><span class="badge cyan">平叉</span></td><td>李四</td><td>短驳-A08</td><td>-</td><td>2026.10.29 08:40</td><td>2026.10.29 08:41</td><td>2026.10.29 09:05</td><td></td><td>短驳车已到发货地点，缴库部门装车中</td>
+                  <td><button class="link-btn" data-open-task-device data-role="短驳">变更设备（短驳）</button><button class="link-btn" data-rs-open-load>装车点交</button><button class="link-btn" data-rs-open-detail>任务详情</button></td></tr>
+                <tr data-need-shuttle="1"><td>2200</td><td>JKRW-20261029-005</td><td>宁波亚浆PM2区域</td><td><span class="badge cyan">执行中</span></td><td><span class="badge blue">短驳运输</span></td><td><span class="badge amber">待过账</span></td><td>1</td><td>1</td><td>3205</td><td>1102</td><td><span class="badge blue">是</span></td><td><span class="badge green">自卸车</span></td><td>周八</td><td><span class="badge blue">抱叉</span></td><td>孙七</td><td>短驳-B02</td><td>-</td><td>2026.10.29 09:00</td><td>2026.10.29 09:01</td><td>2026.10.29 09:20</td><td></td><td>已点交，运输中</td>
+                  <td><button class="link-btn" data-open-task-device data-role="短驳">变更设备（短驳）</button><button class="link-btn" data-toast="短驳已送达缴库点，已通知卸货叉车司机孙七">结束任务（短驳送达）</button><button class="link-btn" data-rs-open-detail>任务详情</button></td></tr>
+                <tr data-need-shuttle="1"><td>2200</td><td>JKRW-20261028-006</td><td>宁波亚浆PM1区域</td><td><span class="badge cyan">执行中</span></td><td><span class="badge blue">卸货（叉车）</span></td><td><span class="badge amber">待过账</span></td><td>1</td><td>1</td><td>3108</td><td>1101</td><td><span class="badge blue">是</span></td><td><span class="badge blue">平板车</span></td><td>赵六</td><td><span class="badge cyan">平叉</span></td><td>李四</td><td>5110100022018B2</td><td><span class="badge gray">未上传</span></td><td>2026.10.28 13:30</td><td>2026.10.28 13:31</td><td>2026.10.28 13:50</td><td></td><td>短驳已到缴库点，卸货中</td>
+                  <td><button class="link-btn" data-open-task-device>变更设备</button><button class="link-btn" data-rs-open-unload>结束任务（卸货）</button><button class="link-btn" data-rs-open-detail>任务详情</button></td></tr>
+                <tr data-need-shuttle="1"><td>2200</td><td>JKRW-20261028-007</td><td>宁波亚浆PM1区域</td><td><span class="badge amber">待点收</span></td><td><span class="badge amber">资材点收</span></td><td><span class="badge amber">待过账</span></td><td>2</td><td>2</td><td>3108</td><td>1101</td><td><span class="badge blue">是</span></td><td><span class="badge blue">平板车</span></td><td>赵六</td><td><span class="badge cyan">平叉</span></td><td>李四</td><td>-</td><td><span class="badge green">已上传 2</span></td><td>2026.10.28 10:00</td><td>2026.10.28 10:01</td><td>2026.10.28 10:15</td><td>2026.10.28 11:02</td><td>卸货完成，待资材点收</td>
+                  <td><button class="link-btn" data-rs-open-receive>资材点收</button><button class="link-btn" data-rs-open-detail>任务详情</button></td></tr>
+                <tr data-need-shuttle="1"><td>2200</td><td>JKRW-20261027-001</td><td>宁波亚浆PM1区域</td><td><span class="badge green">已完成</span></td><td>-</td><td><span class="badge green">成功</span></td><td>1</td><td>1</td><td>3108</td><td>1101</td><td><span class="badge blue">是</span></td><td><span class="badge blue">平板车</span></td><td>赵六</td><td><span class="badge cyan">平叉</span></td><td>李四</td><td>-</td><td><span class="badge green">已上传 1</span></td><td>2026.10.27 09:00</td><td>2026.10.27 09:01</td><td>2026.10.27 09:20</td><td>2026.10.27 10:35</td><td>点收相符，已过账上架</td>
+                  <td><button class="link-btn" data-rs-open-detail>任务详情</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-bar">
+            <div class="pagination-summary">共 8 条，每页 20 条</div>
+            <div class="pagination-actions"><button class="page-btn" disabled>上一页</button><button class="page-btn active">1</button><button class="page-btn">下一页</button></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-panel" id="return-post-management">
+        <section class="panel">
+          <div class="query-grid rs-query">
+            <label>单据号<input placeholder="任务单号/缴库单号/申请单号"></label>
+            <label>过账状态<select><option selected>请选择</option><option>待过账</option><option>成功</option><option>失败</option></select></label>
+            <label>收货库存地点<input></label>
+            <label>区域<select><option>请选择</option><option selected>宁波亚浆PM1区域</option><option>宁波亚浆PM2区域</option></select></label>
+            <div class="query-actions">
+              <button class="btn primary">查询</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div></div>
+            <div class="top-actions">
+              <button class="btn primary" type="button" data-rs-batch-post>批量过账上架</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="task-post-table">
+              <thead>
+                <tr>
+                  <th class="select-col"><input type="checkbox" data-rs-select-all="return-post-management" aria-label="全选可过账记录"></th>
+                  <th>工厂代码</th><th>任务单号</th><th>区域</th><th>任务状态</th><th>过账状态</th><th class="sap-message-col">SAP消息</th><th>缴库单号</th><th>退缴料申请单号</th><th>行项目</th><th>退缴料方式</th><th>移动类型</th>
+                  <th>物料</th><th>描述</th><th>批次</th><th>缴库数量</th><th>实收数量</th><th>基本单位</th><th>差异原因</th>
+                  <th>退料库存地点</th><th>收货库存地点</th><th>仓库号</th><th>仓储类型</th><th>目的仓位</th><th>物料凭证编号</th><th>物料凭证年度</th><th>物料凭证中的项目</th><th>转储单编号</th><th>转储单项目</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-rs-post="pending">
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-post-management" checked aria-label="选择 JKD-20261027-001"></td>
+                  <td>2200</td><td>JKRW-20261027-002</td><td>宁波亚浆PM1区域</td><td><span class="badge green">已完成</span></td><td><span class="badge amber" data-rs-post-status>待过账</span></td><td class="sap-message-col" data-rs-post-msg>-</td><td>JKD-20261027-001</td><td>2000006832</td><td>1</td><td>C 手工维护</td><td>511</td>
+                  <td>1400047886</td><td>栈板上盖 L970*W870</td><td>0000031162</td><td>10</td><td><input class="post-actual-input" type="number" min="0" step="0.001" value="10" aria-label="实收数量"></td><td>EA</td><td>-</td>
+                  <td>3101（PM1包装区）</td><td>1101</td><td>104</td><td>A01</td><td><select class="rs-bin-select" aria-label="目的仓位"><option>001（推荐，现有库存 0）</option><option>A01（现有库存 40）</option><option>11（现有库存 0）</option></select></td><td data-rs-mblnr>-</td><td data-rs-mjahr>-</td><td data-rs-zeile>-</td><td data-rs-tanum>-</td><td data-rs-tapos>-</td>
+                  <td><button class="link-btn" type="button" data-rs-single-post>过账上架</button></td>
+                </tr>
+                <tr data-rs-post="failed">
+                  <td class="select-col"><input type="checkbox" data-rs-select="return-post-management" checked aria-label="选择 JKD-20261028-002"></td>
+                  <td>2200</td><td>JKRW-20261028-007</td><td>宁波亚浆PM1区域</td><td><span class="badge green">已完成</span></td><td><span class="badge red" data-rs-post-status>失败</span></td><td class="sap-message-col" data-rs-post-msg>批次 B20261018 在库存地点 1101 未扩展</td><td>JKD-20261028-002</td><td>2000006838</td><td>1</td><td>B 按领料申请退料</td><td>262</td>
+                  <td>1000000067</td><td>阴离子聚丙烯酰胺（工业用）</td><td>B20261018</td><td>300</td><td><input class="post-actual-input" type="number" min="0" step="0.001" value="298" aria-label="实收数量"></td><td>KG</td><td>点收短少 2 KG，已登记差异</td>
+                  <td>3108（PM1现场库）</td><td>1101</td><td>104</td><td>A01</td><td><select class="rs-bin-select" aria-label="目的仓位"><option>A01（推荐，同物料仓位）</option><option>001（现有库存 0）</option></select></td><td data-rs-mblnr>-</td><td data-rs-mjahr>-</td><td data-rs-zeile>-</td><td data-rs-tanum>-</td><td data-rs-tapos>-</td>
+                  <td><button class="link-btn" type="button" data-rs-single-post>重试过账</button></td>
+                </tr>
+                <tr data-rs-post="success">
+                  <td class="select-col"><input type="checkbox" disabled aria-label="选择 JKD-20261027-003"></td>
+                  <td>2200</td><td>JKRW-20261027-001</td><td>宁波亚浆PM1区域</td><td><span class="badge green">已完成</span></td><td><span class="badge green">成功</span></td><td class="sap-message-col">物料凭证 4900812231 创建成功；转储单 1000002133 已确认</td><td>JKD-20261027-003</td><td>2000006811</td><td>1</td><td>B 按领料申请退料</td><td>262</td>
+                  <td>1000000023</td><td>聚合氯化铝PAC AL2O3含量≥10% 工业级</td><td>B20261002</td><td>500</td><td><input class="post-actual-input" type="number" value="500" disabled aria-label="实收数量"></td><td>KG</td><td>-</td>
+                  <td>3108（PM1现场库）</td><td>1101</td><td>104</td><td>A01</td><td>001</td><td>4900812231</td><td>2026</td><td>0001</td><td>1000002133</td><td>0001</td>
+                  <td>-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-bar">
+            <div class="pagination-summary" data-rs-summary="return-post-management">共 3 条，可过账 2 条，已选择 2 条</div>
+            <div class="pagination-actions"><button class="page-btn" disabled>上一页</button><button class="page-btn active">1</button><button class="page-btn">下一页</button></div>
+          </div>
+        </section>
+      </section>
+      <!-- ================= /厂内缴库 ================= -->
+
     </main>
   </div>
 
@@ -2580,7 +2854,208 @@
     </section>
   </div>
 
+
+  <!-- ================= 厂内缴库 弹窗 ================= -->
+  <div class="modal-backdrop" id="rs-arrange-modal" aria-hidden="true">
+    <section class="modal-card task-detail-modal-card" role="dialog" aria-modal="true" aria-labelledby="rs-arrange-title">
+      <header class="modal-head">
+        <div><h2 id="rs-arrange-title">安排缴库（生成缴库单）</h2></div>
+        <button class="icon-btn" title="关闭" data-close-modal>×</button>
+      </header>
+      <div class="modal-body">
+        <section class="modal-section">
+          <div class="table-wrap">
+            <table class="rs-arrange-table">
+              <thead><tr><th>退缴料申请单号</th><th>行项目</th><th>物料</th><th>描述</th><th>缴库数量</th><th>基本单位</th><th>退料库存地点</th><th>接收库存地点</th><th>仓库号</th><th>计划缴库日期</th><th>计划时段</th></tr></thead>
+              <tbody id="rs-arrange-lines"></tbody>
+            </table>
+          </div>
+          <p class="form-hint">1. 一个缴库需求整行生成一张缴库单，缴库数量 = 退缴料数量，不可修改、不拆分。2. 退料库存地点、接收库存地点取自 SAP 申请行，WCT 不可修改（接收库存地点为空时按规则带出）。3. 区域、存储包装方式、叉车/短驳车类型、是否需短驳在生成缴库单时按配置带出，到「缴库单与任务生成」合并生成任务。</p>
+        </section>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" data-close-modal>取消</button>
+        <button class="btn primary" data-rs-confirm-arrange>确认生成缴库单</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="rs-assign-modal" aria-hidden="true">
+    <section class="modal-card task-operation-modal-card" role="dialog" aria-modal="true" aria-labelledby="rs-assign-title">
+      <header class="modal-head">
+        <div><h2 id="rs-assign-title">缴库任务派工</h2></div>
+        <button class="icon-btn" title="关闭" data-close-modal>×</button>
+      </header>
+      <div class="modal-body operation-cost-modal-body">
+        <div class="operation-cost-form">
+          <label class="form-item"><span>任务单号</span><strong class="field-value readonly-value" data-rs-assign-no></strong></label>
+          <label class="form-item required" data-rs-shuttle-field hidden><span>短驳司机</span><select data-rs-shuttle-driver><option value="">请选择</option><option>赵六</option><option>周八</option></select></label>
+          <label class="form-item required"><span>卸货叉车司机</span><select data-rs-unload-driver><option value="">请选择</option><option>李四</option><option>王五</option><option>孙七</option></select></label>
+          <p class="form-hint full-span" data-rs-assign-hint>无短驳：缴库部门自行送达缴库点，只派卸货叉车司机。</p>
+          <label class="form-item"><span>备注</span><textarea rows="2"></textarea></label>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" data-close-modal>取消</button>
+        <button class="btn primary" data-rs-confirm-assign>确认</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="rs-load-modal" aria-hidden="true">
+    <section class="modal-card task-operation-modal-card" role="dialog" aria-modal="true" aria-labelledby="rs-load-title">
+      <header class="modal-head">
+        <div><h2 id="rs-load-title">装车点交（短驳司机确认）</h2></div>
+        <button class="icon-btn" title="关闭" data-close-modal>×</button>
+      </header>
+      <div class="modal-body operation-cost-modal-body">
+        <div class="operation-cost-form">
+          <label class="form-item"><span>任务单号</span><strong class="field-value readonly-value" data-rs-load-no></strong></label>
+          <label class="form-item"><span>短驳设备号</span><strong class="field-value readonly-value">短驳-A08</strong></label>
+          <label class="form-item required"><span>缴库部门点交人</span><input data-rs-handover value="刘班长（PM1）"></label>
+          <label class="form-item required"><span>装车件数</span><input type="number" min="0" value="20"></label>
+          <p class="form-hint full-span">缴库部门自行装车，短驳司机核对件数后确认点交，随即出发前往缴库点。</p>
+          <label class="form-item"><span>备注</span><textarea rows="2"></textarea></label>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" data-close-modal>取消</button>
+        <button class="btn primary" data-rs-confirm-load>确认</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="rs-unload-modal" aria-hidden="true">
+    <section class="modal-card task-operation-modal-card" role="dialog" aria-modal="true" aria-labelledby="rs-unload-title">
+      <header class="modal-head">
+        <div><h2 id="rs-unload-title">结束任务（卸货）</h2></div>
+        <button class="icon-btn" title="关闭" data-close-modal>×</button>
+      </header>
+      <div class="modal-body operation-cost-modal-body">
+        <div class="operation-cost-form">
+          <label class="form-item"><span>任务单号</span><strong class="field-value readonly-value" data-rs-unload-no></strong></label>
+          <label class="form-item"><span>缴库点</span><strong class="field-value readonly-value">1101 资材一般库 · 104/902 WE-ZONE 收货区</strong></label>
+          <div class="form-item full-span required">
+            <span>卸货录影</span>
+            <div class="rs-video" data-rs-video-list>
+              <button class="rs-video-add" type="button" data-rs-video-add>＋ 上传录影</button>
+            </div>
+          </div>
+          <p class="form-hint full-span">录影要覆盖卸货开始到结束，能看清车号和物料标签；没上传录影不能结束卸货。卸货完成后任务转「待点收」。</p>
+          <label class="form-item"><span>备注</span><textarea rows="2"></textarea></label>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" data-close-modal>取消</button>
+        <button class="btn primary" data-rs-confirm-unload>确认</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="rs-receive-modal" aria-hidden="true">
+    <section class="modal-card task-detail-modal-card" role="dialog" aria-modal="true" aria-labelledby="rs-receive-title">
+      <header class="modal-head">
+        <div><h2 id="rs-receive-title">资材点收</h2></div>
+        <button class="icon-btn" title="关闭" data-close-modal>×</button>
+      </header>
+      <div class="modal-body">
+        <div class="rs-weigh">
+          <div><span>缴库单数</span><b>2</b></div>
+          <div><span>缴库数量合计</span><b>400 KG</b></div>
+          <div><span>实收数量合计</span><b>398 KG</b></div>
+          <div><span>差异</span><b style="color:var(--red)">-2 KG</b></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>缴库单号</th><th>退缴料申请单号</th><th>行项目</th><th>物料</th><th>描述</th><th>批次</th><th>缴库数量</th><th>实收数量</th><th>实收件数</th><th>基本单位</th><th>退料原因</th><th>退料原因类型 / 堪用程度</th><th>检验状态</th><th>品质状态</th><th>差异原因</th></tr></thead>
+            <tbody>
+              <tr><td>JKD-20261028-002</td><td>2000006838</td><td>1</td><td>1000000067</td><td>阴离子聚丙烯酰胺（工业用）</td><td>B20261018</td><td>300</td><td><input class="cell-input" type="number" value="298"></td><td><input class="cell-input" type="number" value="12"></td><td>KG</td><td>生产剩余</td><td>-</td><td>免检</td><td><select class="cell-input"><option>良品</option><option>待检</option><option>不良</option></select></td><td><input class="reason-input" value="破袋 1 袋，短少 2 KG"></td></tr>
+              <tr><td>JKD-20261028-003</td><td>2000006842</td><td>2</td><td>1000000023</td><td>聚合氯化铝PAC AL2O3含量≥10% 工业级</td><td>B20261012</td><td>100</td><td><input class="cell-input" type="number" value="100"></td><td><input class="cell-input" type="number" value="4"></td><td>KG</td><td>多领</td><td>-</td><td>免检</td><td><select class="cell-input"><option>良品</option></select></td><td><input class="reason-input" placeholder="有差异时必填"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rs-video rs-video-readonly">
+          <div class="rs-video-item">▶ 00:04:12<small>10:42 卸货开始</small></div>
+          <div class="rs-video-item">▶ 00:01:35<small>补拍标签</small></div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn ghost" data-close-modal>取消</button>
+        <button class="btn ghost" data-close-modal data-toast="已登记差异并发起《缴库异常报告》OA，待缴库部门确认">登记差异</button>
+        <button class="btn primary" data-close-modal data-toast="点收确认完成，已生成过账待办（缴库过账管理）">点收确认</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="rs-detail-modal" aria-hidden="true">
+    <section class="modal-card task-detail-modal-card" role="dialog" aria-modal="true" aria-labelledby="rs-detail-title">
+      <header class="modal-head">
+        <div><h2 id="rs-detail-title">缴库任务详情</h2></div>
+        <button class="icon-btn" title="关闭" data-close-modal>×</button>
+      </header>
+      <div class="modal-body">
+        <div class="detail-tabs" role="tablist" aria-label="缴库任务详情">
+          <button class="detail-tab active" type="button" data-task-detail-tab="rs-detail-lines">任务明细列表</button>
+          <button class="detail-tab" type="button" data-task-detail-tab="rs-detail-video">卸货录影</button>
+          <button class="detail-tab" type="button" data-task-detail-tab="rs-detail-device">设备使用明细</button>
+          <button class="detail-tab" type="button" data-task-detail-tab="rs-detail-log">操作日志</button>
+          <button class="detail-tab" type="button" data-task-detail-tab="rs-detail-post">过账结果</button>
+        </div>
+        <div class="task-detail-tab-panel active" id="rs-detail-lines">
+          <div class="table-wrap"><table>
+            <thead><tr><th>缴库单号</th><th>退缴料申请单号</th><th>行项目</th><th>退缴料方式</th><th>物料</th><th>描述</th><th>批次</th><th>退料库存地点</th><th>收货库存地点</th><th>仓库号</th><th>缴库数量</th><th>实收数量</th><th>基本单位</th><th>差异原因</th><th>叉车类型</th><th>短驳车类型</th></tr></thead>
+            <tbody>
+              <tr><td>JKD-20261028-002</td><td>2000006838</td><td>1</td><td>B 按领料申请退料</td><td>1000000067</td><td>阴离子聚丙烯酰胺（工业用）</td><td>B20261018</td><td>3108（PM1现场库）</td><td>1101</td><td>104</td><td>300</td><td>298</td><td>KG</td><td>破袋 1 袋，短少 2 KG</td><td><span class="badge cyan">平叉</span></td><td><span class="badge blue">平板车</span></td></tr>
+              <tr><td>JKD-20261028-003</td><td>2000006842</td><td>2</td><td>B 按领料申请退料</td><td>1000000023</td><td>聚合氯化铝PAC AL2O3含量≥10% 工业级</td><td>B20261012</td><td>3108（PM1现场库）</td><td>1101</td><td>104</td><td>100</td><td>100</td><td>KG</td><td>-</td><td><span class="badge cyan">平叉</span></td><td><span class="badge blue">平板车</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="task-detail-tab-panel" id="rs-detail-video">
+          <div class="rs-video rs-video-readonly">
+            <div class="rs-video-item">▶ 00:04:12<small>2026.10.28 10:42 李四</small></div>
+            <div class="rs-video-item">▶ 00:01:35<small>2026.10.28 10:58 补拍标签</small></div>
+          </div>
+        </div>
+        <div class="task-detail-tab-panel" id="rs-detail-device">
+          <div class="table-wrap"><table>
+            <thead><tr><th>任务单号</th><th>设备号</th><th>设备类型</th><th>使用人</th><th>绑定时间</th><th>变更原因</th></tr></thead>
+            <tbody>
+              <tr><td>JKRW-20261028-007</td><td>短驳-A08</td><td><span class="badge blue">平板车</span></td><td>赵六（短驳司机）</td><td>2026.10.28 10:15</td><td></td></tr>
+              <tr><td>JKRW-20261028-007</td><td>5110100022018B2</td><td><span class="badge cyan">平叉</span></td><td>李四（卸货叉车）</td><td>2026.10.28 10:45</td><td></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="task-detail-tab-panel" id="rs-detail-log">
+          <div class="table-wrap"><table>
+            <thead><tr><th>时间</th><th>操作类型</th><th>操作人</th><th>设备号</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>2026.10.28 10:00</td><td>生成任务</td><td>资材 · 陈文</td><td>-</td><td>由缴库单 JKD-20261028-002/003 合并生成</td></tr>
+              <tr><td>2026.10.28 10:01</td><td>自动派工</td><td>系统</td><td>-</td><td>短驳司机赵六、卸货叉车李四；企微已通知发货地点与缴库地点</td></tr>
+              <tr><td>2026.10.28 10:15</td><td>开始任务（短驳）</td><td>赵六</td><td>短驳-A08</td><td>到达发货地点 3108（PM1现场库）</td></tr>
+              <tr><td>2026.10.28 10:28</td><td>装车点交</td><td>赵六</td><td>短驳-A08</td><td>缴库部门点交人：刘班长；装车 16 件</td></tr>
+              <tr><td>2026.10.28 10:40</td><td>结束任务（短驳送达）</td><td>赵六</td><td>短驳-A08</td><td>已到缴库点 1101，通知卸货叉车</td></tr>
+              <tr><td>2026.10.28 11:02</td><td>结束任务（卸货）</td><td>李四</td><td>5110100022018B2</td><td>上传录影 2 段，转待点收</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="task-detail-tab-panel" id="rs-detail-post">
+          <div class="table-wrap"><table>
+            <thead><tr><th>缴库单号</th><th>过账状态</th><th>SAP消息</th><th>实收数量</th><th>物料凭证编号</th><th>转储单编号</th><th>过账时间</th><th>重试次数</th></tr></thead>
+            <tbody>
+              <tr><td>JKD-20261028-002</td><td><span class="badge red">失败</span></td><td>批次 B20261018 在库存地点 1101 未扩展</td><td>298</td><td>-</td><td>-</td><td>2026.10.28 11:20</td><td>0</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn primary" data-close-modal>关闭</button>
+      </footer>
+    </section>
+  </div>
+  <!-- ================= /厂内缴库 弹窗 ================= -->
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./app.js?v=20260914-approval-window"></script>
+  <script src="./return-stock.js?v=20261030-v8"></script>
 </body>
 </html>
